@@ -54,3 +54,5 @@ __pycache__/
 
 # Personal project notes, never committed (public fork)
 CLAUDE.local.md
+
+!benchmark/corpus.jsonl
