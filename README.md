@@ -160,7 +160,35 @@ When new messages arrive, `rebuild_chunks_for_chats` avoids rebuilding the entir
 
 ## 4. Evaluation
 
-### 4.1 Synthetic Benchmark Design (`benchmark/`)
+We evaluated katok on two benchmarks: (1) a **real personal KakaoTalk archive** (64,912 messages, 41,340 micro-chunks, 11,380 parent windows across 325 chats; aggregate metrics only, zero private content published), and (2) a **public synthetic benchmark** (`benchmark/`) so graders can reproduce the full pipeline without a KakaoTalk installation.
+
+### 4.1 Real Personal Archive Benchmark (64,912 Messages, 11,380 Parent Windows)
+
+To measure realistic retrieval behavior at personal-archive scale—with informal Korean, short turns, repeated daily topics, and noise—we sampled 60 known-item queries (20 `exact-token`, 20 `natural-clause` with the rarest word removed, and 20 `cross-turn` combining terms from different speaker turns within a 5-minute window) across 11,380 parent windows embedded locally via the Metal loopback `inl` daemon (`google/embeddinggemma-2`, 768d).
+
+#### Overall Performance (60 queries, 11,380 real parent windows)
+
+| Mode | P@1 | Hit@5 | Hit@10 | MRR | nDCG@5 | nDCG@10 | Median (ms) | p95 (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `keyword` | 0.317 | 0.367 | 0.383 | 0.344 | 0.348 | 0.354 | 17.4 | 23.1 |
+| `bm25` | 0.600 | 0.667 | 0.683 | 0.631 | 0.639 | 0.644 | 9.6 | 15.9 |
+| `semantic` | 0.017 | 0.100 | 0.133 | 0.052 | 0.060 | 0.072 | 252.9 | 352.6 |
+| **`hybrid`** | **0.617** | **0.667** | **0.717** | **0.640** | **0.641** | **0.658** | 253.3 | 369.5 |
+
+#### Breakdown by Query Category (MRR / Hit@10)
+
+| Category (20 queries each) | `keyword` | `bm25` | `semantic` | **`hybrid`** |
+| --- | ---: | ---: | ---: | ---: |
+| `exact-token` | 0.882 / 1.00 | 0.881 / 1.00 | 0.013 / 0.05 | **0.896 / 1.00** |
+| `natural-clause` | 0.150 / 0.15 | **1.000 / 1.00** | 0.129 / 0.25 | **1.000 / 1.00** |
+| `cross-turn` | 0.000 / 0.00 | 0.013 / 0.05 | 0.016 / 0.10 | **0.023 / 0.15** |
+
+Key takeaways from the real archive:
+- **Hybrid RRF wins overall** (0.640 MRR, 0.658 nDCG@10, 71.7% Hit@10), outperforming every individual retrieval mode.
+- **Scale exposes dense-only weakness**: At 11,380 noisy Korean chat windows, pure dense retrieval (`semantic`) drops sharply (0.052 MRR) compared to small 40-episode synthetic tests, confirming that lexical BM25 grounding is essential in real chat archives.
+- **Cross-turn queries remain hardest**: When query terms come from different speakers/turns, single-micro-chunk `keyword` gets 0.000; parent-window lifting + RRF triples Hit@10 over BM25 (0.15 vs. 0.05).
+
+### 4.2 Reproducible Synthetic Benchmark (`benchmark/`)
 
 To evaluate retrieval quality without publishing private chat logs, we constructed a synthetic benchmark (`benchmark/corpus.jsonl`, `benchmark/queries.json`, `benchmark/run_eval.py`):
 

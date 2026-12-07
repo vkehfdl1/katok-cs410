@@ -3,30 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>katok — CS 410 Software Usage Tutorial</title>
+<title>katok — CS 410 Final Project</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f4ee;
-    --surface: #fdfbf7;
-    --raised: #efe9df;
-    --hairline: rgba(31, 27, 22, 0.10);
-    --hairline-strong: rgba(31, 27, 22, 0.18);
-    --text-primary: #1f1b16;
-    --text-secondary: #5e554a;
-    --text-muted: #7b7266;
-    --accent: #b45309;
-    --accent-soft: rgba(180, 83, 9, 0.09);
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --raised: #f4f4f5;
+    --hairline: rgba(24, 24, 27, 0.09);
+    --hairline-strong: rgba(24, 24, 27, 0.16);
+    --ink: #18181b;
+    --ink-2: #52525b;
+    --ink-3: #71717a;
+    --kakao-yellow: #fee500;
+    --kakao-brown: #3c1e1e;
+    --kakao-canvas: #bacee0;
+    --accent: #a16207;
+    --accent-soft: rgba(254, 229, 0, 0.24);
     --positive: #15803d;
-    --term-bg: #161513;
-    --term-surface: #1e1c19;
-    --term-border: rgba(239, 233, 222, 0.10);
-    --term-text: #efe9de;
-    --term-muted: #9a9387;
-    --term-accent: #e5a93c;
-    --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --term-bg: #141416;
+    --term-bar: #1d1d20;
+    --term-text: #ececef;
+    --term-muted: #8a8a93;
+    --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -36,310 +37,340 @@
   html, body {
     height: 100%;
     background: var(--bg);
-    color: var(--text-primary);
+    color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow: hidden;
   }
 
-  .deck {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-  }
+  .deck { position: relative; width: 100vw; height: 100vh; }
 
   .slide {
     position: absolute;
     inset: 0;
-    padding: 48px 64px 32px;
+    padding: 48px 64px 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     opacity: 0;
     pointer-events: none;
-    transform: translateY(8px);
-    transition: opacity 280ms var(--ease), transform 280ms var(--ease);
+    transform: translateY(6px);
+    transition: opacity 240ms var(--ease), transform 240ms var(--ease);
   }
 
-  .slide.active {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
-  }
+  .slide.active { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
-  .slide-body {
+  .body {
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    max-width: 1200px;
+    max-width: 1160px;
     width: 100%;
     margin: 0 auto;
   }
 
-  .eyebrow {
+  .step {
     font-family: var(--font-mono);
-    font-size: 13px;
-    line-height: 20px;
-    font-weight: 400;
-    color: var(--accent);
+    font-size: 12px;
+    color: var(--ink-3);
     margin-bottom: 12px;
   }
 
   h1 {
-    font-size: 52px;
-    line-height: 1.08;
-    letter-spacing: -0.025em;
+    font-size: 56px;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
     font-weight: 500;
-    color: var(--text-primary);
-    max-width: 820px;
+    color: var(--ink);
   }
 
   h2 {
     font-size: 32px;
-    line-height: 1.18;
-    letter-spacing: -0.015em;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     font-weight: 500;
-    color: var(--text-primary);
+    color: var(--ink);
     margin-bottom: 28px;
   }
 
-  h3 {
-    font-size: 16px;
-    line-height: 24px;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 12px;
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
   }
 
-  p {
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--text-secondary);
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: var(--kakao-yellow);
+    color: var(--kakao-brown);
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 500;
   }
 
-  .lead {
+  .brand-course {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  .hero-sub {
     font-size: 20px;
-    line-height: 1.5;
-    color: var(--text-secondary);
-    max-width: 680px;
+    line-height: 1.45;
+    color: var(--ink-2);
+    max-width: 640px;
     margin-top: 20px;
   }
 
-  .hero-split {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 48px;
-    align-items: center;
-  }
-
-  .split-60-40 {
-    display: grid;
-    grid-template-columns: 1.35fr 0.95fr;
-    gap: 32px;
-    align-items: start;
-  }
-
-  .split-40-60 {
-    display: grid;
-    grid-template-columns: 0.85fr 1.35fr;
-    gap: 32px;
-    align-items: start;
-  }
-
-  .meta-list {
-    list-style: none;
+  .hero-meta {
     display: flex;
-    flex-direction: column;
-    gap: 16px;
-    border-left: 1px solid var(--hairline-strong);
-    padding-left: 24px;
+    gap: 40px;
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
   }
 
-  .meta-label {
+  .meta-k {
     font-family: var(--font-mono);
     font-size: 12px;
-    line-height: 16px;
-    color: var(--text-muted);
+    color: var(--ink-3);
     margin-bottom: 4px;
   }
 
-  .meta-value {
+  .meta-v {
     font-size: 15px;
-    line-height: 22px;
     font-weight: 500;
-    color: var(--text-primary);
+    color: var(--ink);
   }
 
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 28px;
+    align-items: stretch;
   }
 
-  .card-muted {
-    background: var(--raised);
-    border: 1px solid var(--hairline);
-    border-radius: 12px;
-    padding: 24px;
-  }
-
-  .clean-list {
-    list-style: none;
+  .mac-window {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--hairline-strong);
+    box-shadow: 0 10px 30px rgba(24, 24, 27, 0.08);
     display: flex;
     flex-direction: column;
-    gap: 12px;
   }
 
-  .clean-list li {
-    position: relative;
-    padding-left: 20px;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--text-secondary);
+  .kakao-header {
+    background: #a9bdce;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   }
 
-  .clean-list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 9px;
-    width: 6px;
-    height: 6px;
-    border-radius: 2px;
-    background: var(--text-muted);
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(24, 24, 27, 0.22); }
+  .dot.r { background: #ff5f56; }
+  .dot.y { background: #ffbd2e; }
+  .dot.g { background: #27c93f; }
+
+  .kakao-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f2937;
   }
 
-  .clean-list li strong {
-    color: var(--text-primary);
-    font-weight: 500;
+  .kakao-search {
+    background: #ffffff;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    font-size: 13px;
   }
+
+  .kakao-search .q { color: var(--ink); }
+  .kakao-search .miss {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #dc2626;
+    background: rgba(220, 38, 38, 0.08);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .kakao-chat {
+    background: var(--kakao-canvas);
+    padding: 18px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .msg-row { display: flex; flex-direction: column; max-width: 82%; }
+  .msg-row.me { align-self: flex-end; align-items: flex-end; }
+  .msg-sender { font-size: 11px; color: #334155; margin-bottom: 3px; }
+
+  .bubble {
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #18181b;
+    background: #ffffff;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+  }
+
+  .msg-row.me .bubble { background: var(--kakao-yellow); color: var(--kakao-brown); }
 
   .terminal {
     background: var(--term-bg);
-    border: 1px solid var(--term-border);
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(31, 27, 22, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(24, 24, 27, 0.10);
+    display: flex;
+    flex-direction: column;
   }
 
-  .terminal-bar {
+  .term-bar {
+    background: var(--term-bar);
+    padding: 10px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 16px;
-    background: var(--term-surface);
-    border-bottom: 1px solid var(--term-border);
     font-family: var(--font-mono);
     font-size: 12px;
     color: var(--term-muted);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   .terminal pre {
-    padding: 20px;
+    padding: 18px 20px;
     font-family: var(--font-mono);
-    font-size: 13.5px;
+    font-size: 13px;
     line-height: 1.65;
     color: var(--term-text);
     overflow-x: auto;
   }
 
-  .t-comment { color: var(--term-muted); }
-  .t-prompt { color: var(--term-accent); }
-  .t-str { color: #d6c3a5; }
-  .t-ok { color: #74c69d; }
+  .tc { color: var(--term-muted); }
+  .tp { color: var(--kakao-yellow); }
+  .tg { color: #4ade80; }
+  .ts { color: #d4d4d8; }
 
-  code {
-    font-family: var(--font-mono);
-    font-size: 0.9em;
-    background: var(--raised);
-    color: var(--text-primary);
-    padding: 2px 6px;
-    border-radius: 4px;
+  .caption-strip {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--ink-2);
   }
 
-  .terminal code {
-    background: transparent;
-    color: inherit;
-    padding: 0;
-  }
-
-  .mode-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-
-  .mode-card {
+  .arch-box {
     background: var(--surface);
     border: 1px solid var(--hairline);
-    border-radius: 12px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
+    border-radius: 14px;
+    padding: 24px 28px;
   }
 
-  .mode-card.featured {
-    border-color: rgba(180, 83, 9, 0.35);
-    background: #fcf8f0;
-  }
-
-  .mode-unit {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-
-  .mode-card.featured .mode-unit {
-    color: var(--accent);
-  }
-
-  .mode-card p {
-    font-size: 14px;
-    line-height: 1.5;
-  }
-
-  .stat-row {
+  .pill-facts {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
-    margin-bottom: 24px;
+    margin-top: 20px;
   }
 
-  .stat-box {
+  .fact {
     background: var(--surface);
     border: 1px solid var(--hairline);
     border-radius: 10px;
     padding: 16px 20px;
   }
 
-  .stat-label {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-bottom: 8px;
+  .fact-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .fact-desc { font-size: 13px; color: var(--ink-2); }
+
+  .mode-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
   }
 
-  .stat-num {
-    font-family: var(--font-mono);
-    font-size: 28px;
-    line-height: 1;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    color: var(--text-primary);
+  .mode {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
-  .stat-num.accent { color: var(--accent); }
-  .stat-num.pos { color: var(--positive); }
+  .mode.hi {
+    border-color: var(--kakao-brown);
+    background: #fffdf0;
+  }
 
-  .stat-sub {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 6px;
+  .mode-name { font-size: 20px; font-weight: 600; color: var(--ink); }
+  .mode-meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+  .mode-use { font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+
+  .privacy-bar {
+    margin-top: 20px;
+    padding: 16px 22px;
+    background: var(--raised);
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .privacy-bar strong { color: var(--ink); font-weight: 600; }
+  .ok-tag { font-family: var(--font-mono); font-size: 12px; color: var(--positive); font-weight: 500; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+
+  .stat-l { font-size: 12px; color: var(--ink-3); margin-bottom: 6px; }
+  .stat-n { font-family: var(--font-mono); font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .stat-n.accent { color: var(--accent); }
+  .stat-n.pos { color: var(--positive); }
+  .stat-s { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+
+  .eval-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 20px;
   }
 
   table {
@@ -349,7 +380,7 @@
     font-variant-numeric: tabular-nums;
     background: var(--surface);
     border: 1px solid var(--hairline);
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
   }
 
@@ -360,77 +391,47 @@
   }
 
   th:first-child, td:first-child { text-align: left; }
-
-  th {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
-    background: var(--raised);
-  }
-
+  th { font-size: 12px; font-weight: 500; color: var(--ink-3); background: var(--raised); }
   tr:last-child td { border-bottom: none; }
+  tr.hl td { background: var(--accent-soft); font-weight: 600; color: var(--ink); }
 
-  tr.row-accent td {
-    background: var(--accent-soft);
-    font-weight: 500;
-    color: var(--text-primary);
-  }
-
-  .pass {
+  code {
     font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--positive);
-    font-weight: 500;
+    font-size: 0.88em;
+    background: var(--raised);
+    padding: 2px 6px;
+    border-radius: 4px;
   }
 
-  .diagram-wrap {
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 20px;
-  }
+  .terminal code { background: transparent; padding: 0; }
 
-  .slide-footer {
-    max-width: 1200px;
+  .footer {
+    max-width: 1160px;
     width: 100%;
     margin: 0 auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--hairline);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 16px;
-    border-top: 1px solid var(--hairline);
     font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--text-muted);
-  }
-
-  .kbd-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    color: var(--ink-3);
   }
 
   kbd {
     font-family: var(--font-mono);
     font-size: 11px;
-    line-height: 1;
-    padding: 4px 6px;
+    padding: 3px 6px;
     border-radius: 4px;
-    background: var(--surface);
     border: 1px solid var(--hairline-strong);
-    color: var(--text-secondary);
+    background: var(--surface);
+    color: var(--ink-2);
   }
 
   @media print {
     html, body { overflow: visible; height: auto; }
-    .slide {
-      position: static;
-      opacity: 1 !important;
-      transform: none !important;
-      page-break-after: always;
-      min-height: 100vh;
-    }
+    .slide { position: static; opacity: 1 !important; transform: none !important; page-break-after: always; min-height: 100vh; }
   }
 </style>
 </head>
@@ -438,394 +439,370 @@
 <div class="deck">
 
   <section class="slide active">
-    <div class="slide-body">
-      <div class="hero-split">
+    <div class="body">
+      <div class="brand-row">
+        <div class="brand-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-label="KakaoTalk icon">
+            <path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.88 5.33 4.71 6.75l-1.18 4.35a.4.4 0 0 0 .61.44l5.05-3.37c.27.02.54.03.81.03 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="#3c1e1e"/>
+          </svg>
+          <span>katok</span>
+        </div>
+        <span class="brand-course">UIUC CS 410 · Fall 2026</span>
+      </div>
+      <h1>Local-first search for<br>KakaoTalk history.</h1>
+      <p class="hero-sub">Encrypted SQLCipher archive with keyword, BM25, local semantic, and parent-window RRF hybrid search.</p>
+      <div class="hero-meta">
         <div>
-          <div class="eyebrow">UIUC CS 410 · Text Information Systems · Fall 2026</div>
-          <h1>katok: Local-first search for KakaoTalk history</h1>
-          <p class="lead">An encrypted local archive and command-line search tool combining exact keyword lookup, SQLite FTS5 BM25, local semantic embeddings, and parent-window Reciprocal Rank Fusion.</p>
+          <div class="meta-k">Author</div>
+          <div class="meta-v">Dongkyu Kim (dongkyu3)</div>
         </div>
-        <ul class="meta-list">
-          <li>
-            <div class="meta-label">Author &amp; Coordinator</div>
-            <div class="meta-value">Dongkyu Kim (dongkyu3)</div>
-          </li>
-          <li>
-            <div class="meta-label">Team size</div>
-            <div class="meta-value">1-person solo project</div>
-          </li>
-          <li>
-            <div class="meta-label">Core stack</div>
-            <div class="meta-value">Rust · SQLCipher · FTS5 · EmbeddingGemma-300m</div>
-          </li>
-          <li>
-            <div class="meta-label">Deliverable</div>
-            <div class="meta-value">Software usage tutorial &amp; evaluation</div>
-          </li>
-        </ul>
+        <div>
+          <div class="meta-k">Team</div>
+          <div class="meta-v">Solo (1-person)</div>
+        </div>
+        <div>
+          <div class="meta-k">Stack</div>
+          <div class="meta-v">Rust · SQLCipher · FTS5 · EmbeddingGemma</div>
+        </div>
+        <div>
+          <div class="meta-k">Privacy</div>
+          <div class="meta-v">100% local · Zero network search</div>
+        </div>
       </div>
     </div>
-    <div class="slide-footer">
+    <div class="footer">
       <span>katok · CS 410 Final Project</span>
-      <span class="kbd-group"><kbd>←</kbd><kbd>→</kbd> navigate · 01 / 08</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> · 01 / 07</span>
     </div>
   </section>
 
   <section class="slide">
-    <div class="slide-body">
-      <div class="eyebrow">01 · Problem &amp; constraints</div>
-      <h2>Why built-in messenger search fails on years of chat</h2>
-      <div class="split-60-40">
-        <div class="card">
-          <h3>What breaks in daily use</h3>
-          <ul class="clean-list">
-            <li><strong>Keyword-only recall:</strong> Built-in KakaoTalk search misses conversations when you remember the topic or intent rather than the exact wording.</li>
-            <li><strong>Fragmented chat turns:</strong> Important details span 3 to 5 short messages across multiple speakers, breaking single-message matching.</li>
-            <li><strong>Ephemeral attachments:</strong> Shared files and images expire on CDN links after roughly 14 days unless archived locally.</li>
-            <li><strong>Hard privacy boundary:</strong> Personal chat logs cannot be uploaded to external cloud search APIs.</li>
-          </ul>
+    <div class="body">
+      <div class="step">01 · Problem</div>
+      <h2>KakaoTalk only matches exact words</h2>
+      <div class="compare-grid">
+        <div class="mac-window">
+          <div class="kakao-header">
+            <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <div class="kakao-title">Seoul Weekend Crew (4)</div>
+            <div style="width: 42px;"></div>
+          </div>
+          <div class="kakao-search">
+            <span class="q">회식비 입금할 계좌</span>
+            <span class="miss">0 results</span>
+          </div>
+          <div class="kakao-chat">
+            <div class="msg-row">
+              <div class="msg-sender">minsu</div>
+              <div class="bubble">오늘 을지로 고기집 진짜 맛있었다 ㅋㅋ</div>
+            </div>
+            <div class="msg-row">
+              <div class="msg-sender">jiyeon</div>
+              <div class="bubble">정산 어디로 보내면 돼?</div>
+            </div>
+            <div class="msg-row me">
+              <div class="bubble">카카오뱅크 3333-00-9182741 인당 42000원</div>
+            </div>
+            <div class="msg-row">
+              <div class="msg-sender">taeho</div>
+              <div class="bubble">방금 이체함!</div>
+            </div>
+          </div>
         </div>
-        <div class="card-muted">
-          <h3>Design requirements</h3>
-          <ul class="clean-list">
-            <li><strong>Local encrypted storage:</strong> All history stays in a local SQLCipher database on disk.</li>
-            <li><strong>Four search modes:</strong> Exact codes via keyword, ranked terms via BM25, paraphrases via local embeddings, and fused hybrid search.</li>
-            <li><strong>Snippet-first output:</strong> Short snippets by default; full text only on explicit inspection with optional redaction.</li>
-            <li><strong>Reproducible grading:</strong> Runs end-to-end on synthetic JSONL fixtures with no KakaoTalk install required.</li>
-          </ul>
+
+        <div class="terminal">
+          <div class="term-bar">
+            <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <span>katok · local search</span>
+          </div>
+          <pre><span class="tc"># Paraphrase query — zero exact overlap</span>
+<span class="tp">$</span> katok search hybrid <span class="ts">"회식비 입금할 계좌"</span> --limit 1
+
+<span class="tg">[#1 · parent_window · Seoul Weekend Crew]</span>
+[minsu] 오늘 을지로 고기집 진짜 맛있었다 ㅋㅋ
+[jiyeon] 정산 어디로 보내면 돼?
+[minsu] 카카오뱅크 3333-00-9182741 ...
+
+<span class="tc"># Exact code lookup — under 10 ms</span>
+<span class="tp">$</span> katok search keyword <span class="ts">"3333-00-9182741"</span>
+<span class="tg">[#1 · micro_chunk · 8.8 ms · offline]</span></pre>
         </div>
       </div>
+      <div class="caption-strip">
+        <span>Built-in search misses paraphrases and multi-turn context.</span>
+        <span>katok runs locally on an encrypted archive — zero cloud upload.</span>
+      </div>
     </div>
-    <div class="slide-footer">
-      <span>Problem &amp; constraints</span>
-      <span>02 / 08</span>
+    <div class="footer">
+      <span>Problem</span>
+      <span>02 / 07</span>
     </div>
   </section>
 
   <section class="slide">
-    <div class="slide-body">
-      <div class="eyebrow">02 · Implementation architecture</div>
-      <h2>Two-tier chunking and tail-scoped incremental rebuild</h2>
-      <div class="diagram-wrap">
-        <svg viewBox="0 0 1120 260" width="100%" height="auto" role="img" aria-label="katok architecture pipeline">
+    <div class="body">
+      <div class="step">02 · Architecture</div>
+      <h2>Two-tier chunking + parent-window RRF</h2>
+      <div class="arch-box">
+        <svg viewBox="0 0 980 176" width="100%" height="auto" role="img" aria-label="Compact katok pipeline">
           <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7b7266"/>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#71717a"/>
             </marker>
-            <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+            <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#3c1e1e"/>
             </marker>
           </defs>
 
-          <rect x="8" y="88" width="176" height="84" rx="10" fill="#efe9df" stroke="rgba(31,27,22,0.16)"/>
-          <text x="24" y="116" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#1f1b16">Source adapters</text>
-          <text x="24" y="138" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#5e554a">macOS KakaoTalk DB</text>
-          <text x="24" y="156" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#5e554a">--source fixture</text>
+          <rect x="4" y="54" width="154" height="68" rx="10" fill="#fee500" stroke="#3c1e1e" stroke-width="1"/>
+          <text x="20" y="82" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#3c1e1e">KakaoTalk DB</text>
+          <text x="20" y="102" font-family="IBM Plex Mono, monospace" font-size="11" fill="#3c1e1e">or fixture JSONL</text>
 
-          <line x1="184" y1="130" x2="224" y2="130" stroke="#7b7266" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <line x1="158" y1="88" x2="196" y2="88" stroke="#71717a" stroke-width="1.5" marker-end="url(#arr)"/>
 
-          <rect x="230" y="88" width="184" height="84" rx="10" fill="#fdfbf7" stroke="rgba(31,27,22,0.22)"/>
-          <text x="246" y="116" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#1f1b16">SQLCipher archive</text>
-          <text x="246" y="138" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#5e554a">Encrypted archive.db</text>
-          <text x="246" y="156" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#5e554a">Incremental tail sync</text>
+          <rect x="202" y="54" width="160" height="68" rx="10" fill="#ffffff" stroke="rgba(24,24,27,0.2)"/>
+          <text x="218" y="82" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#18181b">SQLCipher DB</text>
+          <text x="218" y="102" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52525b">Tail-scoped sync</text>
 
-          <path d="M 414 130 L 444 130 L 444 58 L 474 58" fill="none" stroke="#7b7266" stroke-width="1.5" marker-end="url(#arrow)"/>
-          <path d="M 414 130 L 444 130 L 444 202 L 474 202" fill="none" stroke="#7b7266" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <path d="M362 88 H392 V42 H422" fill="none" stroke="#71717a" stroke-width="1.5" marker-end="url(#arr)"/>
+          <path d="M362 88 H392 V134 H422" fill="none" stroke="#71717a" stroke-width="1.5" marker-end="url(#arr)"/>
 
-          <rect x="480" y="16" width="236" height="84" rx="10" fill="#fdfbf7" stroke="rgba(31,27,22,0.18)"/>
-          <text x="496" y="44" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#1f1b16">Micro-chunks</text>
-          <text x="496" y="64" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#5e554a">Same sender · ≤10m / 30m gap</text>
-          <text x="496" y="84" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#b45309">LIKE keyword · FTS5 BM25</text>
+          <rect x="428" y="10" width="218" height="64" rx="10" fill="#ffffff" stroke="rgba(24,24,27,0.18)"/>
+          <text x="444" y="36" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#18181b">Micro-chunks</text>
+          <text x="444" y="56" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52525b">LIKE keyword · FTS5 BM25</text>
 
-          <rect x="480" y="160" width="236" height="84" rx="10" fill="#fdfbf7" stroke="rgba(31,27,22,0.18)"/>
-          <text x="496" y="188" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#1f1b16">Parent windows</text>
-          <text x="496" y="208" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#5e554a">Same chat · ≤5m · ≤3000 chars</text>
-          <text x="496" y="228" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#b45309">EmbeddingGemma-300m (768d)</text>
+          <rect x="428" y="102" width="218" height="64" rx="10" fill="#ffffff" stroke="rgba(24,24,27,0.18)"/>
+          <text x="444" y="128" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#18181b">Parent windows (5m)</text>
+          <text x="444" y="148" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52525b">Local 768d embeddings</text>
 
-          <path d="M 716 58 L 792 58 L 792 106 L 832 106" fill="none" stroke="#b45309" stroke-width="1.75" marker-end="url(#arrow-accent)"/>
-          <text x="724" y="48" font-family="IBM Plex Mono, monospace" font-size="11" fill="#7b7266">lift to parent</text>
+          <path d="M646 42 H706 V72 H738" fill="none" stroke="#3c1e1e" stroke-width="1.6" marker-end="url(#arr-k)"/>
+          <path d="M646 134 H706 V104 H738" fill="none" stroke="#3c1e1e" stroke-width="1.6" marker-end="url(#arr-k)"/>
 
-          <path d="M 716 202 L 792 202 L 792 154 L 832 154" fill="none" stroke="#b45309" stroke-width="1.75" marker-end="url(#arrow-accent)"/>
-          <text x="724" y="220" font-family="IBM Plex Mono, monospace" font-size="11" fill="#7b7266">cosine rank</text>
-
-          <rect x="838" y="80" width="272" height="100" rx="10" fill="#fcf8f0" stroke="#b45309" stroke-width="1.5"/>
-          <text x="856" y="110" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600" fill="#1f1b16">Hybrid RRF (k = 60)</text>
-          <text x="856" y="132" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#5e554a">Parent-window level fusion</text>
-          <text x="856" y="152" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#5e554a">Snippet-first output · --redact</text>
+          <rect x="744" y="48" width="230" height="80" rx="10" fill="#fffdf0" stroke="#3c1e1e" stroke-width="1.4"/>
+          <text x="762" y="78" font-family="IBM Plex Sans, sans-serif" font-size="14.5" font-weight="600" fill="#18181b">Hybrid RRF (k = 60)</text>
+          <text x="762" y="98" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52525b">Lift BM25 → parent window</text>
+          <text x="762" y="114" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52525b">Snippet-only · --redact</text>
         </svg>
       </div>
-      <div class="split-60-40">
-        <p><strong>Tail-scoped incremental rebuild:</strong> When new messages arrive, katok locates the last stable parent-window time-gap boundary in each touched chat and recomputes only the tail, producing identical SHA-256 chunk IDs to a full rebuild.</p>
-        <p><strong>Swappable embedders:</strong> Defaults to local ONNX (<code>embeddinggemma-300m-q4</code>), with OpenAI-compatible HTTP and loopback daemon backends isolated by model ID.</p>
+      <div class="pill-facts">
+        <div class="fact">
+          <div class="fact-title">Tail-scoped rebuild</div>
+          <div class="fact-desc">Re-chunks only modified chats past the last stable 5m gap.</div>
+        </div>
+        <div class="fact">
+          <div class="fact-title">Granularity alignment</div>
+          <div class="fact-desc">BM25 micro-chunk hits lift to their parent window before RRF.</div>
+        </div>
+        <div class="fact">
+          <div class="fact-title">Pluggable embedders</div>
+          <div class="fact-desc">Local ONNX default, plus Metal daemon or OpenAI-compatible HTTP.</div>
+        </div>
       </div>
     </div>
-    <div class="slide-footer">
-      <span>Implementation architecture</span>
-      <span>03 / 08</span>
+    <div class="footer">
+      <span>Architecture</span>
+      <span>03 / 07</span>
     </div>
   </section>
 
   <section class="slide">
-    <div class="slide-body">
-      <div class="eyebrow">03 · Retrieval &amp; privacy</div>
-      <h2>Four complementary search modes on one archive</h2>
-      <div class="mode-grid">
-        <div class="mode-card">
-          <div>
-            <div class="mode-unit">micro_chunk · ~9 ms</div>
-            <h3 style="margin-top: 6px;">Keyword</h3>
-            <p>Case-insensitive SQLite <code>LIKE</code> substring search for bank accounts, error codes, and CIDR blocks.</p>
-          </div>
-          <div class="mode-unit">Exact identifier recall</div>
+    <div class="body">
+      <div class="step">03 · Search modes</div>
+      <h2>Four retrieval modes on one local archive</h2>
+      <div class="mode-strip">
+        <div class="mode">
+          <div class="mode-meta">micro_chunk</div>
+          <div class="mode-name">Keyword</div>
+          <div class="mode-use">Exact substring match for account numbers, IDs, and codes.</div>
         </div>
-        <div class="mode-card">
-          <div>
-            <div class="mode-unit">micro_chunk · ~8 ms</div>
-            <h3 style="margin-top: 6px;">BM25 (FTS5)</h3>
-            <p>SQLite FTS5 <code>unicode61</code> inverted index with BM25 term-frequency and length scoring.</p>
-          </div>
-          <div class="mode-unit">Fast lexical ranking</div>
+        <div class="mode">
+          <div class="mode-meta">micro_chunk · FTS5</div>
+          <div class="mode-name">BM25</div>
+          <div class="mode-use">Inverted index with TF/IDF and document length scoring.</div>
         </div>
-        <div class="mode-card">
-          <div>
-            <div class="mode-unit">parent_window · local ONNX</div>
-            <h3 style="margin-top: 6px;">Semantic</h3>
-            <p>768-dim dense cosine similarity via local EmbeddingGemma-300m over 5-minute conversation windows.</p>
-          </div>
-          <div class="mode-unit">Paraphrase &amp; cross-lingual</div>
+        <div class="mode">
+          <div class="mode-meta">parent_window · 768d</div>
+          <div class="mode-name">Semantic</div>
+          <div class="mode-use">Local dense embeddings for Korean paraphrases and multi-turn topics.</div>
         </div>
-        <div class="mode-card featured">
-          <div>
-            <div class="mode-unit">parent_window · RRF k=60</div>
-            <h3 style="margin-top: 6px;">Hybrid</h3>
-            <p>Lifts BM25 micro-chunk hits to containing parent windows and fuses with semantic ranks via <code>1 / (60 + r)</code>.</p>
-          </div>
-          <div class="mode-unit">Granularity-aligned fusion</div>
+        <div class="mode hi">
+          <div class="mode-meta">parent_window · k=60</div>
+          <div class="mode-name">Hybrid RRF</div>
+          <div class="mode-use">Fuses lifted BM25 ranks with semantic ranks without score scaling.</div>
         </div>
       </div>
-      <div class="card-muted" style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">
-        <div>
-          <h3 style="margin-bottom: 4px;">Snippet-first privacy boundary</h3>
-          <p style="font-size: 14px;">Search results emit truncated snippets only. Reading full text requires an explicit <code>chunk get &lt;id&gt;</code> (with optional <code>--redact</code>) or <code>chunk parent</code> call. Zero telemetry and zero network calls during search.</p>
-        </div>
-        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--positive); white-space: nowrap;">deny network* → PASS</div>
+      <div class="privacy-bar">
+        <span><strong>Privacy by default:</strong> Search returns short snippets only; full text requires <code>chunk get --redact</code>.</span>
+        <span class="ok-tag">sandbox-exec deny network* → PASS</span>
       </div>
     </div>
-    <div class="slide-footer">
-      <span>Retrieval &amp; privacy</span>
-      <span>04 / 08</span>
+    <div class="footer">
+      <span>Search modes</span>
+      <span>04 / 07</span>
     </div>
   </section>
 
   <section class="slide">
-    <div class="slide-body">
-      <div class="eyebrow">04 · Software usage tutorial (1/2)</div>
-      <h2>Build, ingest synthetic fixtures, and index locally</h2>
-      <div class="split-40-60">
-        <div>
-          <h3>Reproducible without KakaoTalk</h3>
-          <ul class="clean-list" style="margin-top: 12px;">
-            <li>Graders do not need a macOS KakaoTalk account or Full Disk Access to test the software.</li>
-            <li><code>--source fixture</code> feeds the 40-episode synthetic corpus into the exact same SQLCipher archive and chunking pipeline.</li>
-            <li><code>index</code> embeds all 40 parent windows locally in ~1.8 s on Apple Silicon.</li>
-            <li>Set <code>KATOK_EMBEDDER=local-test</code> for a deterministic offline smoke test without ONNX weights.</li>
-          </ul>
-        </div>
-        <div class="terminal">
-          <div class="terminal-bar">
-            <span>setup &amp; indexing</span>
-            <span>zsh · synthetic fixture</span>
-          </div>
-          <pre><span class="t-comment"># 1. Build the release binary</span>
-<span class="t-prompt">$</span> cargo build --release --bin lazykatok
-
-<span class="t-comment"># 2. Sync 129 synthetic messages (40 episodes) into SQLCipher</span>
-<span class="t-prompt">$</span> DATA_DIR=$(mktemp -d)
-<span class="t-prompt">$</span> lazykatok --data-dir "$DATA_DIR" \
-    sync --source fixture benchmark/corpus.jsonl --json
-<span class="t-ok">→ inserted_messages: 129, chunks: 129, rebuilt_chats: 5 (20 ms)</span>
-
-<span class="t-comment"># 3. Build local semantic index (embeddinggemma-300m-q4, 768d)</span>
-<span class="t-prompt">$</span> lazykatok --data-dir "$DATA_DIR" index --json
-<span class="t-ok">→ embedded_texts: 40, semantic_units: "parent_windows"</span></pre>
-        </div>
-      </div>
-    </div>
-    <div class="slide-footer">
-      <span>Usage tutorial · Setup</span>
-      <span>05 / 08</span>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="slide-body">
-      <div class="eyebrow">05 · Software usage tutorial (2/2)</div>
-      <h2>Running all four search modes, redaction, and export</h2>
+    <div class="body">
+      <div class="step">04 · Usage tutorial</div>
+      <h2>Run end-to-end without KakaoTalk installed</h2>
       <div class="terminal">
-        <div class="terminal-bar">
-          <span>demo-walkthrough.sh</span>
-          <span>verified exit 0</span>
+        <div class="term-bar">
+          <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <span>presentation/demo-walkthrough.sh</span>
         </div>
-        <pre><span class="t-comment"># Exact identifier lookup (bank account number, ~9 ms)</span>
-<span class="t-prompt">$</span> lazykatok --data-dir "$DATA_DIR" search keyword <span class="t-str">"3333-00-9182741"</span> --limit 2 --json
+        <pre><span class="tc"># 1. Build &amp; ingest synthetic fixture into encrypted SQLCipher</span>
+<span class="tp">$</span> cargo build --release --bin lazykatok
+<span class="tp">$</span> lazykatok --data-dir "$DATA_DIR" sync --source fixture benchmark/corpus.jsonl --json
+<span class="tp">$</span> lazykatok --data-dir "$DATA_DIR" index --json
 
-<span class="t-comment"># Ranked lexical search via FTS5 BM25 (~8 ms)</span>
-<span class="t-prompt">$</span> lazykatok --data-dir "$DATA_DIR" search bm25 <span class="t-str">"ERR-5042"</span> --limit 2 --json
+<span class="tc"># 2. Query across all four modes</span>
+<span class="tp">$</span> lazykatok --data-dir "$DATA_DIR" search keyword <span class="ts">"3333-00-9182741"</span> --json
+<span class="tp">$</span> lazykatok --data-dir "$DATA_DIR" search bm25 <span class="ts">"ERR-5042"</span> --json
+<span class="tp">$</span> lazykatok --data-dir "$DATA_DIR" search semantic <span class="ts">"회식비 입금할 은행 계좌"</span> --json
+<span class="tp">$</span> lazykatok --data-dir "$DATA_DIR" search hybrid <span class="ts">"ProctorU 시험 마감"</span> --json
 
-<span class="t-comment"># Korean paraphrase semantic search (no shared keywords)</span>
-<span class="t-prompt">$</span> lazykatok --data-dir "$DATA_DIR" search semantic <span class="t-str">"회식비 입금할 은행 계좌 어디로 보내야 해"</span> --limit 2 --json
-
-<span class="t-comment"># Mixed entity + intent hybrid search (BM25 + Semantic RRF k=60)</span>
-<span class="t-prompt">$</span> lazykatok --data-dir "$DATA_DIR" search hybrid <span class="t-str">"ProctorU 시험 마감 시간과 준비물"</span> --limit 2 --json
-
-<span class="t-comment"># Explicit redacted inspection and date-bounded Markdown transcript export</span>
-<span class="t-prompt">$</span> lazykatok --data-dir "$DATA_DIR" chunk get &lt;CHUNK_ID&gt; --redact --json
-<span class="t-prompt">$</span> lazykatok --data-dir "$DATA_DIR" transcript \
-    --chat chat-friends --since 2026-09-01T00:00:00Z --out "$DATA_DIR/transcripts" --json</pre>
+<span class="tc"># 3. Redacted inspection &amp; Markdown transcript export</span>
+<span class="tp">$</span> lazykatok --data-dir "$DATA_DIR" chunk get &lt;CHUNK_ID&gt; --redact --json
+<span class="tp">$</span> lazykatok --data-dir "$DATA_DIR" transcript --chat chat-friends --since 2026-09-01T00:00:00Z --out ./out</pre>
       </div>
     </div>
-    <div class="slide-footer">
-      <span>Usage tutorial · Commands</span>
-      <span>06 / 08</span>
+    <div class="footer">
+      <span>Usage tutorial</span>
+      <span>05 / 07</span>
     </div>
   </section>
 
   <section class="slide">
-    <div class="slide-body">
-      <div class="eyebrow">06 · Evaluation results</div>
-      <h2>Synthetic benchmark: 40 episodes, 30 queries (real local model)</h2>
-      <div class="stat-row">
-        <div class="stat-box">
-          <div class="stat-label">Hybrid / Semantic MRR</div>
-          <div class="stat-num accent">0.973</div>
-          <div class="stat-sub">nDCG@5 = 0.980 across 30 queries</div>
+    <div class="body">
+      <div class="step">05 · Evaluation (Real personal archive · aggregate only)</div>
+      <h2 id="eval-title">Real archive benchmark: 64,912 messages, 11,380 windows</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-l">Real archive scale</div>
+          <div class="stat-n">11,380</div>
+          <div class="stat-s">parent windows · 64,912 msgs</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Keyword exact-term P@1</div>
-          <div class="stat-num">1.000</div>
-          <div class="stat-sub">Median latency 8.8 ms</div>
+        <div class="stat">
+          <div class="stat-l">Hybrid MRR (60 queries)</div>
+          <div class="stat-n accent">0.640</div>
+          <div class="stat-s">nDCG@10 = 0.658 · #1 overall</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Paraphrase &amp; mixed P@1</div>
-          <div class="stat-num">1.000</div>
-          <div class="stat-sub">20 / 20 ranked #1 locally</div>
+        <div class="stat">
+          <div class="stat-l">Hybrid Hit@10</div>
+          <div class="stat-n">71.7%</div>
+          <div class="stat-s">vs BM25 68.3% · Keyword 38.3%</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Offline sandbox check</div>
-          <div class="stat-num pos">4 / 4</div>
-          <div class="stat-sub">macOS deny network* PASS</div>
+        <div class="stat">
+          <div class="stat-l">Median latency</div>
+          <div class="stat-n pos">9.6 ms</div>
+          <div class="stat-s">BM25 · 253 ms Hybrid (Metal)</div>
         </div>
       </div>
-      <div class="split-60-40">
-        <div class="card" style="padding: 20px;">
-          <h3 style="margin-bottom: 12px;">MRR by query category</h3>
-          <svg viewBox="0 0 580 184" width="100%" height="auto" role="img" aria-label="MRR by query category chart">
-            <text x="72" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#7b7266">Exact-term (10)</text>
-            <text x="244" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#7b7266">Paraphrase (10)</text>
-            <text x="416" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#7b7266">Mixed (10)</text>
+      <div class="eval-grid">
+        <div class="chart-card">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">MRR by query type (20 queries each · 11,380 windows)</div>
+          <svg viewBox="0 0 560 176" width="100%" height="auto" role="img" aria-label="Real archive MRR by query type">
+            <text x="72" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#71717a">Exact-token (20)</text>
+            <text x="242" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#71717a">Natural-clause (20)</text>
+            <text x="412" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#71717a">Cross-turn (20)</text>
 
             <g transform="translate(0, 28)">
-              <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5e554a">keyword</text>
-              <rect x="72" y="4" width="108" height="14" rx="3" fill="#5e554a"/>
-              <text x="186" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1f1b16">1.00</text>
-              <rect x="244" y="4" width="2" height="14" rx="1" fill="#d6cfc4"/>
-              <text x="252" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#7b7266">0.00</text>
-              <rect x="416" y="4" width="2" height="14" rx="1" fill="#d6cfc4"/>
-              <text x="424" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#7b7266">0.00</text>
+              <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52525b">keyword</text>
+              <rect x="72" y="4" width="95" height="14" rx="3" fill="#71717a"/>
+              <text x="173" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#18181b">0.88</text>
+              <rect x="242" y="4" width="16" height="14" rx="3" fill="#71717a"/>
+              <text x="264" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#52525b">0.15</text>
+              <rect x="412" y="4" width="2" height="14" rx="1" fill="#d4d4d8"/>
+              <text x="420" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#71717a">0.00</text>
             </g>
 
-            <g transform="translate(0, 64)">
-              <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5e554a">bm25</text>
-              <rect x="72" y="4" width="65" height="14" rx="3" fill="#9a9184"/>
-              <text x="143" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5e554a">0.60</text>
-              <rect x="244" y="4" width="2" height="14" rx="1" fill="#d6cfc4"/>
-              <text x="252" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#7b7266">0.00</text>
-              <rect x="416" y="4" width="2" height="14" rx="1" fill="#d6cfc4"/>
-              <text x="424" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#7b7266">0.00</text>
+            <g transform="translate(0, 62)">
+              <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52525b">bm25</text>
+              <rect x="72" y="4" width="95" height="14" rx="3" fill="#52525b"/>
+              <text x="173" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#18181b">0.88</text>
+              <rect x="242" y="4" width="108" height="14" rx="3" fill="#52525b"/>
+              <text x="356" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#18181b">1.00</text>
+              <rect x="412" y="4" width="3" height="14" rx="1.5" fill="#52525b"/>
+              <text x="421" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#52525b">0.01</text>
             </g>
 
-            <g transform="translate(0, 100)">
-              <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5e554a">semantic</text>
-              <rect x="72" y="4" width="99" height="14" rx="3" fill="#7b7266"/>
-              <text x="177" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1f1b16">0.92</text>
-              <rect x="244" y="4" width="108" height="14" rx="3" fill="#7b7266"/>
-              <text x="358" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1f1b16">1.00</text>
-              <rect x="416" y="4" width="108" height="14" rx="3" fill="#7b7266"/>
-              <text x="530" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1f1b16">1.00</text>
+            <g transform="translate(0, 96)">
+              <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52525b">semantic</text>
+              <rect x="72" y="4" width="3" height="14" rx="1.5" fill="#a1a1aa"/>
+              <text x="81" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#52525b">0.01</text>
+              <rect x="242" y="4" width="14" height="14" rx="3" fill="#a1a1aa"/>
+              <text x="262" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#52525b">0.13</text>
+              <rect x="412" y="4" width="4" height="14" rx="2" fill="#a1a1aa"/>
+              <text x="422" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#52525b">0.02</text>
             </g>
 
-            <g transform="translate(0, 136)">
-              <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="#b45309">hybrid</text>
-              <rect x="72" y="4" width="99" height="14" rx="3" fill="#b45309"/>
-              <text x="177" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#b45309">0.92</text>
-              <rect x="244" y="4" width="108" height="14" rx="3" fill="#b45309"/>
-              <text x="358" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#b45309">1.00</text>
-              <rect x="416" y="4" width="108" height="14" rx="3" fill="#b45309"/>
-              <text x="530" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#b45309">1.00</text>
+            <g transform="translate(0, 130)">
+              <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="#a16207">hybrid</text>
+              <rect x="72" y="4" width="97" height="14" rx="3" fill="#a16207"/>
+              <text x="175" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#a16207">0.90</text>
+              <rect x="242" y="4" width="108" height="14" rx="3" fill="#a16207"/>
+              <text x="356" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#a16207">1.00</text>
+              <rect x="412" y="4" width="6" height="14" rx="2" fill="#a16207"/>
+              <text x="424" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#a16207">0.02</text>
             </g>
           </svg>
         </div>
         <div>
           <table>
             <thead>
-              <tr>
-                <th>Mode</th>
-                <th>MRR</th>
-                <th>nDCG@5</th>
-                <th>Med ms</th>
-                <th>Net</th>
-              </tr>
+              <tr><th>Mode</th><th>P@1</th><th>MRR</th><th>nDCG@10</th><th>Med ms</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>keyword</code></td><td>0.333</td><td>0.333</td><td>8.8</td><td class="pass">PASS</td></tr>
-              <tr><td><code>bm25</code></td><td>0.200</td><td>0.200</td><td>8.2</td><td class="pass">PASS</td></tr>
-              <tr><td><code>semantic</code></td><td>0.973</td><td>0.980</td><td>744.8</td><td class="pass">PASS</td></tr>
-              <tr class="row-accent"><td><code>hybrid</code></td><td>0.973</td><td>0.980</td><td>719.6</td><td class="pass">PASS</td></tr>
+              <tr><td><code>keyword</code></td><td>0.317</td><td>0.344</td><td>0.354</td><td>17.4</td></tr>
+              <tr><td><code>bm25</code></td><td>0.600</td><td>0.631</td><td>0.644</td><td>9.6</td></tr>
+              <tr><td><code>semantic</code></td><td>0.017</td><td>0.052</td><td>0.072</td><td>252.9</td></tr>
+              <tr class="hl"><td><code>hybrid</code></td><td>0.617</td><td>0.640</td><td>0.658</td><td>253.3</td></tr>
             </tbody>
           </table>
-          <p style="font-size: 13.5px; margin-top: 12px;"><strong>Key finding:</strong> Korean particles attached to ASCII IDs (<code>PR-418로</code>, <code>B2-407은</code>) cause FTS5 <code>unicode61</code> to miss 4/10 exact codes, pointing to trigram FTS5 or substring fallback in hybrid fusion as the next improvement.</p>
+          <p style="font-size: 13px; color: var(--ink-2); margin-top: 12px;">At 11K noisy Korean chat windows, pure dense retrieval drops sharply, while parent-window Hybrid RRF beats every single mode (0.640 MRR, 71.7% Hit@10).</p>
         </div>
       </div>
     </div>
-    <div class="slide-footer">
-      <span>Evaluation · benchmark/run_eval.py</span>
-      <span>07 / 08</span>
+    <div class="footer">
+      <span>Real archive evaluation (no private text exposed)</span>
+      <span>06 / 07</span>
     </div>
   </section>
 
   <section class="slide">
-    <div class="slide-body">
-      <div class="eyebrow">07 · Contribution &amp; verification</div>
-      <h2>Team effort and reproducibility</h2>
-      <div class="split-60-40">
-        <div class="card">
-          <h3>Team effort division (1-person team)</h3>
-          <ul class="clean-list">
-            <li><strong>Dongkyu Kim (<code>dongkyu3</code>) — 100%:</strong></li>
-            <li>Encrypted SQLCipher archive, source adapters, two-tier chunking, and tail-scoped incremental rebuild.</li>
-            <li>Keyword, FTS5 BM25, local semantic, OpenAI-compatible embedder, and parent-window RRF hybrid search.</li>
-            <li>Synthetic benchmark corpus (40 episodes, 30 queries), IR evaluation harness (P@k, MRR, nDCG, latency, zero-network check), documentation, and tutorial walkthrough.</li>
-          </ul>
+    <div class="body">
+      <div class="step">06 · Team &amp; reproducibility</div>
+      <h2>Solo project contribution and verification</h2>
+      <div class="compare-grid">
+        <div class="arch-box">
+          <div class="meta-k">Team effort (1-person)</div>
+          <div style="font-size: 20px; font-weight: 600; margin: 4px 0 14px;">Dongkyu Kim (dongkyu3) — 100%</div>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--ink-2);">
+            <div>• SQLCipher archive, chunking &amp; tail-scoped rebuild</div>
+            <div>• Keyword, FTS5 BM25, local semantic &amp; RRF hybrid search</div>
+            <div>• Real + synthetic evaluation, English docs &amp; tutorial</div>
+          </div>
         </div>
         <div class="terminal">
-          <div class="terminal-bar">
-            <span>reproduce everything</span>
-            <span>synthetic fixtures only</span>
+          <div class="term-bar">
+            <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <span>github.com/vkehfdl1/katok-cs410</span>
           </div>
-          <pre><span class="t-comment"># Run full Rust test suite</span>
-<span class="t-prompt">$</span> cargo test --all-targets
+          <pre><span class="tc"># Run automated Rust test suite</span>
+<span class="tp">$</span> cargo test --all-targets
 
-<span class="t-comment"># Reproduce benchmark tables &amp; sandbox check</span>
-<span class="t-prompt">$</span> python3 benchmark/run_eval.py --embedder local
+<span class="tc"># Reproduce public synthetic benchmark</span>
+<span class="tp">$</span> python3 benchmark/run_eval.py --embedder local
 
-<span class="t-comment"># Run 8-step interactive CLI walkthrough</span>
-<span class="t-prompt">$</span> ./presentation/demo-walkthrough.sh</pre>
+<span class="tc"># Run CLI walkthrough</span>
+<span class="tp">$</span> ./presentation/demo-walkthrough.sh</pre>
         </div>
       </div>
     </div>
-    <div class="slide-footer">
+    <div class="footer">
       <span>Dongkyu Kim (dongkyu3) · CS 410 Fall 2026</span>
-      <span>08 / 08</span>
+      <span>07 / 07</span>
     </div>
   </section>
 
