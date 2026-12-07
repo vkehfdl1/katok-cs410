@@ -1,0 +1,695 @@
+{
+  "episodes": {
+    "ep01_dinner_account": {
+      "chat_id": "chat-friends",
+      "message_ids": [
+        "m0001",
+        "m0002",
+        "m0003",
+        "m0004"
+      ],
+      "started_at": "2026-09-01T19:00:00Z",
+      "ended_at": "2026-09-01T19:02:15Z",
+      "sample_text": "오늘 을지로 고기집 회식 진짜 맛있었다 ㅋㅋ"
+    },
+    "ep02_parking_code": {
+      "chat_id": "chat-apt",
+      "message_ids": [
+        "m0005",
+        "m0006",
+        "m0007",
+        "m0008"
+      ],
+      "started_at": "2026-09-02T10:00:00Z",
+      "ended_at": "2026-09-02T10:02:15Z",
+      "sample_text": "지하 2층 방문차량 등록 안내드립니다"
+    },
+    "ep03_prod_err5042": {
+      "chat_id": "chat-backend",
+      "message_ids": [
+        "m0009",
+        "m0010",
+        "m0011",
+        "m0012"
+      ],
+      "started_at": "2026-09-03T14:00:00Z",
+      "ended_at": "2026-09-03T14:02:15Z",
+      "sample_text": "결제 웹훅에서 ERR-5042 간헐적으로 뜨는데 누가 로그 봤어?"
+    },
+    "ep04_wifi_guest": {
+      "chat_id": "chat-backend",
+      "message_ids": [
+        "m0013",
+        "m0014",
+        "m0015"
+      ],
+      "started_at": "2026-09-04T11:00:00Z",
+      "ended_at": "2026-09-04T11:01:30Z",
+      "sample_text": "4층 회의실 게스트 와이파이 비번 아시는 분?"
+    },
+    "ep05_cs410_midterm": {
+      "chat_id": "chat-study",
+      "message_ids": [
+        "m0016",
+        "m0017",
+        "m0018",
+        "m0019"
+      ],
+      "started_at": "2026-09-05T21:00:00Z",
+      "ended_at": "2026-09-05T21:02:15Z",
+      "sample_text": "CS410 시험 범위 정리했는데 BM25 length normalization이랑 Dirichlet smoothing 꼭 봐야 함"
+    },
+    "ep06_jeju_flight": {
+      "chat_id": "chat-friends",
+      "message_ids": [
+        "m0020",
+        "m0021",
+        "m0022",
+        "m0023"
+      ],
+      "started_at": "2026-09-06T16:00:00Z",
+      "ended_at": "2026-09-06T16:02:15Z",
+      "sample_text": "제주도 비행기 예약번호 공유해둘게 KE-1209 김포 08:40 출발이야"
+    },
+    "ep07_dental_clinic": {
+      "chat_id": "chat-friends",
+      "message_ids": [
+        "m0024",
+        "m0025",
+        "m0026",
+        "m0027"
+      ],
+      "started_at": "2026-09-07T13:00:00Z",
+      "ended_at": "2026-09-07T13:02:15Z",
+      "sample_text": "강남역 근처 사랑니 잘 뽑는 치과 추천 좀"
+    },
+    "ep08_sqlcipher_pragma": {
+      "chat_id": "chat-side",
+      "message_ids": [
+        "m0028",
+        "m0029",
+        "m0030"
+      ],
+      "started_at": "2026-09-08T22:00:00Z",
+      "ended_at": "2026-09-08T22:01:30Z",
+      "sample_text": "SQLCipher DB 열 때 PRAGMA cipher_compatibility = 4 안 넣으면 깨지네"
+    },
+    "ep09_gym_locker": {
+      "chat_id": "chat-apt",
+      "message_ids": [
+        "m0031",
+        "m0032",
+        "m0033"
+      ],
+      "started_at": "2026-09-09T09:00:00Z",
+      "ended_at": "2026-09-09T09:01:30Z",
+      "sample_text": "커뮤니티 헬스장 사물함 연장 신청은 매월 25일까지 관리사무소에서 받습니다"
+    },
+    "ep10_docker_oom": {
+      "chat_id": "chat-backend",
+      "message_ids": [
+        "m0034",
+        "m0035",
+        "m0036"
+      ],
+      "started_at": "2026-09-10T17:00:00Z",
+      "ended_at": "2026-09-10T17:01:30Z",
+      "sample_text": "배치 워커 컨테이너가 새벽마다 exit code 137로 죽고 있음"
+    },
+    "ep11_cat_hospital": {
+      "chat_id": "chat-friends",
+      "message_ids": [
+        "m0037",
+        "m0038",
+        "m0039"
+      ],
+      "started_at": "2026-09-11T20:00:00Z",
+      "ended_at": "2026-09-11T20:01:30Z",
+      "sample_text": "고양이 밤에 갑자기 구토하는데 24시 동물병원 어디가 괜찮아?"
+    },
+    "ep12_tax_receipt": {
+      "chat_id": "chat-apt",
+      "message_ids": [
+        "m0040",
+        "m0041",
+        "m0042",
+        "m0043"
+      ],
+      "started_at": "2026-09-12T15:00:00Z",
+      "ended_at": "2026-09-12T15:02:15Z",
+      "sample_text": "월세 연말정산 세액공제 받으려면 무슨 서류 챙겨야 해요?"
+    },
+    "ep13_laptop_battery": {
+      "chat_id": "chat-side",
+      "message_ids": [
+        "m0044",
+        "m0045",
+        "m0046"
+      ],
+      "started_at": "2026-09-13T12:00:00Z",
+      "ended_at": "2026-09-13T12:01:30Z",
+      "sample_text": "맥북 배터리가 하루도 못 가는데 교체 비용 얼마쯤 해?"
+    },
+    "ep14_rrf_fusion": {
+      "chat_id": "chat-study",
+      "message_ids": [
+        "m0047",
+        "m0048",
+        "m0049",
+        "m0050"
+      ],
+      "started_at": "2026-09-14T22:00:00Z",
+      "ended_at": "2026-09-14T22:02:15Z",
+      "sample_text": "BM25랑 dense vector 검색 결과 합칠 때 score normalization이 너무 까다롭네"
+    },
+    "ep15_birthday_cake": {
+      "chat_id": "chat-friends",
+      "message_ids": [
+        "m0051",
+        "m0052",
+        "m0053"
+      ],
+      "started_at": "2026-09-15T18:00:00Z",
+      "ended_at": "2026-09-15T18:01:30Z",
+      "sample_text": "다음 주 토요일 소라 생일 파티 케이크 어디서 주문할까?"
+    },
+    "ep16_visa_renewal": {
+      "chat_id": "chat-study",
+      "message_ids": [
+        "m0054",
+        "m0055",
+        "m0056"
+      ],
+      "started_at": "2026-09-16T10:00:00Z",
+      "ended_at": "2026-09-16T10:01:30Z",
+      "sample_text": "미국 출장 가기 전에 ESTA 갱신해야 하는데 승인까지 얼마나 걸려?"
+    },
+    "ep17_db_migration_rollback": {
+      "chat_id": "chat-backend",
+      "message_ids": [
+        "m0057",
+        "m0058",
+        "m0059"
+      ],
+      "started_at": "2026-09-17T15:00:00Z",
+      "ended_at": "2026-09-17T15:01:30Z",
+      "sample_text": "내일 새벽 주문 테이블 스키마 변경 배포할 때 다운타임 없지?"
+    },
+    "ep18_coffee_beans": {
+      "chat_id": "chat-friends",
+      "message_ids": [
+        "m0060",
+        "m0061",
+        "m0062"
+      ],
+      "started_at": "2026-09-18T11:00:00Z",
+      "ended_at": "2026-09-18T11:01:30Z",
+      "sample_text": "홈카페용 산미 적고 고소한 원두 추천해줄 사람?"
+    },
+    "ep19_parcel_locker": {
+      "chat_id": "chat-apt",
+      "message_ids": [
+        "m0063",
+        "m0064",
+        "m0065"
+      ],
+      "started_at": "2026-09-19T14:00:00Z",
+      "ended_at": "2026-09-19T14:01:30Z",
+      "sample_text": "무인택배함 12번 칸에 48시간 이상 미수령 소포가 보관되어 있습니다"
+    },
+    "ep20_rust_clippy_ci": {
+      "chat_id": "chat-side",
+      "message_ids": [
+        "m0066",
+        "m0067",
+        "m0068"
+      ],
+      "started_at": "2026-09-20T23:00:00Z",
+      "ended_at": "2026-09-20T23:01:30Z",
+      "sample_text": "GitHub Actions macOS 러너에서 macos-14 지원 종료돼서 CI 깨지네"
+    },
+    "ep21_hiking_bukhansan": {
+      "chat_id": "chat-friends",
+      "message_ids": [
+        "m0069",
+        "m0070",
+        "m0071"
+      ],
+      "started_at": "2026-09-21T19:00:00Z",
+      "ended_at": "2026-09-21T19:01:30Z",
+      "sample_text": "이번 일요일 아침에 북한산 백운대 코스 같이 갈 사람?"
+    },
+    "ep22_fts5_tokenizer": {
+      "chat_id": "chat-side",
+      "message_ids": [
+        "m0072",
+        "m0073",
+        "m0074"
+      ],
+      "started_at": "2026-09-22T20:00:00Z",
+      "ended_at": "2026-09-22T20:01:30Z",
+      "sample_text": "SQLite FTS5 기본 unicode61 토크나이저가 한국어 조사 붙은 단어는 잘 못 잡네"
+    },
+    "ep23_aircon_cleaning": {
+      "chat_id": "chat-apt",
+      "message_ids": [
+        "m0075",
+        "m0076",
+        "m0077"
+      ],
+      "started_at": "2026-09-23T13:00:00Z",
+      "ended_at": "2026-09-23T13:01:30Z",
+      "sample_text": "여름 오기 전에 시스템 에어컨 필터랑 곰팡이 청소 업체 부르려는데 공동구매 할 분?"
+    },
+    "ep24_gpu_ssh_setup": {
+      "chat_id": "chat-study",
+      "message_ids": [
+        "m0078",
+        "m0079",
+        "m0080"
+      ],
+      "started_at": "2026-09-24T16:00:00Z",
+      "ended_at": "2026-09-24T16:01:30Z",
+      "sample_text": "PyTorch CNN 학습 로컬 맥북 MPS로 돌려도 충분히 빠른가?"
+    },
+    "ep25_bookclub_schedule": {
+      "chat_id": "chat-friends",
+      "message_ids": [
+        "m0081",
+        "m0082",
+        "m0083",
+        "m0084"
+      ],
+      "started_at": "2026-09-25T21:00:00Z",
+      "ended_at": "2026-09-25T21:02:15Z",
+      "sample_text": "이번 달 독서모임 책은 뭘로 정했어?"
+    },
+    "ep26_vpn_split_tunnel": {
+      "chat_id": "chat-backend",
+      "message_ids": [
+        "m0085",
+        "m0086",
+        "m0087"
+      ],
+      "started_at": "2026-09-26T10:00:00Z",
+      "ended_at": "2026-09-26T10:01:30Z",
+      "sample_text": "사내 WireGuard VPN 켜면 외부 패키지 다운로드 속도가 너무 느려지는데"
+    },
+    "ep27_privacy_redaction": {
+      "chat_id": "chat-side",
+      "message_ids": [
+        "m0088",
+        "m0089",
+        "m0090"
+      ],
+      "started_at": "2026-09-27T18:00:00Z",
+      "ended_at": "2026-09-27T18:01:30Z",
+      "sample_text": "검색 결과에 원문 전체를 바로 뿌리면 터미널 로그나 에이전트 컨텍스트에 민감 정보가 새겠어"
+    },
+    "ep28_kakaotalk_cdn_expiry": {
+      "chat_id": "chat-side",
+      "message_ids": [
+        "m0091",
+        "m0092",
+        "m0093"
+      ],
+      "started_at": "2026-09-28T11:00:00Z",
+      "ended_at": "2026-09-28T11:01:30Z",
+      "sample_text": "예전에 단톡방에 올라온 PDF 파일 다시 받으려니까 기간 만료라고 뜨네"
+    },
+    "ep29_kyoto_ramen": {
+      "chat_id": "chat-friends",
+      "message_ids": [
+        "m0094",
+        "m0095",
+        "m0096"
+      ],
+      "started_at": "2026-09-29T12:00:00Z",
+      "ended_at": "2026-09-29T12:01:30Z",
+      "sample_text": "교토 여행 갔을 때 웨이팅 30분 했던 유자 시오 라멘집 이름 기억나는 사람?"
+    },
+    "ep30_ndcg_formula": {
+      "chat_id": "chat-study",
+      "message_ids": [
+        "m0097",
+        "m0098",
+        "m0099"
+      ],
+      "started_at": "2026-09-30T20:00:00Z",
+      "ended_at": "2026-09-30T20:01:30Z",
+      "sample_text": "다단계 관련도 평가할 때 MAP 대신 nDCG를 쓰는 이유가 뭐였지?"
+    },
+    "ep31_water_leak_repair": {
+      "chat_id": "chat-apt",
+      "message_ids": [
+        "m0100",
+        "m0101",
+        "m0102"
+      ],
+      "started_at": "2026-10-01T16:00:00Z",
+      "ended_at": "2026-10-01T16:01:30Z",
+      "sample_text": "싱크대 아래 배수관에서 물이 조금씩 새는데 관리실에서 봐주시나요?"
+    },
+    "ep32_ssl_cert_renewal": {
+      "chat_id": "chat-backend",
+      "message_ids": [
+        "m0103",
+        "m0104",
+        "m0105"
+      ],
+      "started_at": "2026-10-02T09:00:00Z",
+      "ended_at": "2026-10-02T09:01:30Z",
+      "sample_text": "api.example-internal.io TLS 인증서 7일 뒤에 만료된다고 알람 떴어"
+    },
+    "ep33_embedding_model_swap": {
+      "chat_id": "chat-side",
+      "message_ids": [
+        "m0106",
+        "m0107",
+        "m0108"
+      ],
+      "started_at": "2026-10-03T19:00:00Z",
+      "ended_at": "2026-10-03T19:01:30Z",
+      "sample_text": "로컬 EmbeddingGemma 말고 Qwen3-Embedding-0.6B 같은 다른 모델로 바꿔서 비교해볼 수 있어?"
+    },
+    "ep34_team_lunch_seolleongtang": {
+      "chat_id": "chat-backend",
+      "message_ids": [
+        "m0109",
+        "m0110",
+        "m0111"
+      ],
+      "started_at": "2026-10-04T11:00:00Z",
+      "ended_at": "2026-10-04T11:01:30Z",
+      "sample_text": "오늘 비도 오는데 점심에 뜨거운 국물 먹으러 갈까요?"
+    },
+    "ep35_incremental_sync_tail": {
+      "chat_id": "chat-side",
+      "message_ids": [
+        "m0112",
+        "m0113",
+        "m0114"
+      ],
+      "started_at": "2026-10-05T21:00:00Z",
+      "ended_at": "2026-10-05T21:01:30Z",
+      "sample_text": "새 메시지 3개 들어올 때마다 전체 채팅방 청크를 다 다시 만드는 건 너무 느려"
+    },
+    "ep36_car_insurance": {
+      "chat_id": "chat-friends",
+      "message_ids": [
+        "m0115",
+        "m0116",
+        "m0117"
+      ],
+      "started_at": "2026-10-06T15:00:00Z",
+      "ended_at": "2026-10-06T15:01:30Z",
+      "sample_text": "자동차 보험 만기 다가오는데 주행거리 특약 환급 받으려면 계기판 사진 찍어야 하지?"
+    },
+    "ep37_transcript_markdown": {
+      "chat_id": "chat-side",
+      "message_ids": [
+        "m0118",
+        "m0119",
+        "m0120"
+      ],
+      "started_at": "2026-10-07T14:00:00Z",
+      "ended_at": "2026-10-07T14:01:30Z",
+      "sample_text": "특정 기간 동안 나눈 프로젝트 회의 대화만 마크다운 문서로 뽑아낼 수 있어?"
+    },
+    "ep38_recycle_day": {
+      "chat_id": "chat-apt",
+      "message_ids": [
+        "m0121",
+        "m0122",
+        "m0123"
+      ],
+      "started_at": "2026-10-08T18:00:00Z",
+      "ended_at": "2026-10-08T18:01:30Z",
+      "sample_text": "재활용 분리수거는 매주 화요일과 금요일 저녁 7시부터 다음날 오전 9시까지입니다"
+    },
+    "ep39_rocchio_feedback": {
+      "chat_id": "chat-study",
+      "message_ids": [
+        "m0124",
+        "m0125",
+        "m0126"
+      ],
+      "started_at": "2026-10-09T19:00:00Z",
+      "ended_at": "2026-10-09T19:01:30Z",
+      "sample_text": "Rocchio relevance feedback에서 gamma 값을 보통 beta보다 작게 주는 이유 기억나?"
+    },
+    "ep40_keyboard_switch": {
+      "chat_id": "chat-friends",
+      "message_ids": [
+        "m0127",
+        "m0128",
+        "m0129"
+      ],
+      "started_at": "2026-10-10T22:00:00Z",
+      "ended_at": "2026-10-10T22:01:30Z",
+      "sample_text": "사무실에서 쓸 조용한 기계식 키보드 스위치 뭐가 좋아?"
+    }
+  },
+  "queries": [
+    {
+      "query_id": "q01",
+      "category": "exact-term",
+      "query": "3333-00-9182741",
+      "relevant": {
+        "ep01_dinner_account": 2
+      }
+    },
+    {
+      "query_id": "q02",
+      "category": "exact-term",
+      "query": "ERR-5042",
+      "relevant": {
+        "ep03_prod_err5042": 2
+      }
+    },
+    {
+      "query_id": "q03",
+      "category": "exact-term",
+      "query": "B2-407",
+      "relevant": {
+        "ep02_parking_code": 2
+      }
+    },
+    {
+      "query_id": "q04",
+      "category": "exact-term",
+      "query": "LabGuest-5G",
+      "relevant": {
+        "ep04_wifi_guest": 2
+      }
+    },
+    {
+      "query_id": "q05",
+      "category": "exact-term",
+      "query": "KE-1209",
+      "relevant": {
+        "ep06_jeju_flight": 2
+      }
+    },
+    {
+      "query_id": "q06",
+      "category": "exact-term",
+      "query": "cipher_compatibility",
+      "relevant": {
+        "ep08_sqlcipher_pragma": 2
+      }
+    },
+    {
+      "query_id": "q07",
+      "category": "exact-term",
+      "query": "exit code 137",
+      "relevant": {
+        "ep10_docker_oom": 2
+      }
+    },
+    {
+      "query_id": "q08",
+      "category": "exact-term",
+      "query": "10.20.0.0/16",
+      "relevant": {
+        "ep26_vpn_split_tunnel": 2
+      }
+    },
+    {
+      "query_id": "q09",
+      "category": "exact-term",
+      "query": "KATOK_EMBED_URL",
+      "relevant": {
+        "ep33_embedding_model_swap": 2
+      }
+    },
+    {
+      "query_id": "q10",
+      "category": "exact-term",
+      "query": "PR-418",
+      "relevant": {
+        "ep03_prod_err5042": 2
+      }
+    },
+    {
+      "query_id": "q11",
+      "category": "paraphrase",
+      "query": "회식비 입금할 은행 계좌 어디로 보내야 해",
+      "relevant": {
+        "ep01_dinner_account": 2
+      }
+    },
+    {
+      "query_id": "q12",
+      "category": "paraphrase",
+      "query": "아파트 현관문 들어가는 숫자 코드 뭐였지",
+      "relevant": {
+        "ep02_parking_code": 2
+      }
+    },
+    {
+      "query_id": "q13",
+      "category": "paraphrase",
+      "query": "반려묘가 밤에 아플 때 갈 수 있는 야간 병원",
+      "relevant": {
+        "ep11_cat_hospital": 2
+      }
+    },
+    {
+      "query_id": "q14",
+      "category": "paraphrase",
+      "query": "임대료 세금 환급 신청할 때 필요한 증빙 자료",
+      "relevant": {
+        "ep12_tax_receipt": 2
+      }
+    },
+    {
+      "query_id": "q15",
+      "category": "paraphrase",
+      "query": "노트북 충전이 너무 빨리 닳아서 수리 맡기는 비용",
+      "relevant": {
+        "ep13_laptop_battery": 2
+      }
+    },
+    {
+      "query_id": "q16",
+      "category": "paraphrase",
+      "query": "두 가지 검색 순위 리스트를 점수 정규화 없이 합치는 방법",
+      "relevant": {
+        "ep14_rrf_fusion": 2
+      }
+    },
+    {
+      "query_id": "q17",
+      "category": "paraphrase",
+      "query": "해외 출장 전 전자여행허가 신청 시기",
+      "relevant": {
+        "ep16_visa_renewal": 2
+      }
+    },
+    {
+      "query_id": "q18",
+      "category": "paraphrase",
+      "query": "오래된 채팅 첨부 문서가 사라지기 전에 미리 백업하는 이유",
+      "relevant": {
+        "ep28_kakaotalk_cdn_expiry": 2
+      }
+    },
+    {
+      "query_id": "q19",
+      "category": "paraphrase",
+      "query": "검색 출력에서 개인정보가 노출되지 않게 가리는 기능",
+      "relevant": {
+        "ep27_privacy_redaction": 2
+      }
+    },
+    {
+      "query_id": "q20",
+      "category": "paraphrase",
+      "query": "주방 배관 물 새는 문제 수리 책임",
+      "relevant": {
+        "ep31_water_leak_repair": 2
+      }
+    },
+    {
+      "query_id": "q21",
+      "category": "mixed",
+      "query": "ProctorU 시험 마감 시간과 준비물",
+      "relevant": {
+        "ep05_cs410_midterm": 2
+      }
+    },
+    {
+      "query_id": "q22",
+      "category": "mixed",
+      "query": "SQLCipher 암호화 키 유도 속도 문제",
+      "relevant": {
+        "ep08_sqlcipher_pragma": 2
+      }
+    },
+    {
+      "query_id": "q23",
+      "category": "mixed",
+      "query": "FTS5 한국어 검색 한계와 보완 방법",
+      "relevant": {
+        "ep22_fts5_tokenizer": 2
+      }
+    },
+    {
+      "query_id": "q24",
+      "category": "mixed",
+      "query": "macos-15 CI 러너 변경과 clippy 검사",
+      "relevant": {
+        "ep20_rust_clippy_ci": 2
+      }
+    },
+    {
+      "query_id": "q25",
+      "category": "mixed",
+      "query": "WireGuard 속도 저하 해결하는 라우팅 설정",
+      "relevant": {
+        "ep26_vpn_split_tunnel": 2
+      }
+    },
+    {
+      "query_id": "q26",
+      "category": "mixed",
+      "query": "nDCG가 MAP과 다른 점과 등급별 가중치",
+      "relevant": {
+        "ep30_ndcg_formula": 2
+      }
+    },
+    {
+      "query_id": "q27",
+      "category": "mixed",
+      "query": "Let's Encrypt 인증서 만료 알람과 DNS 갱신",
+      "relevant": {
+        "ep32_ssl_cert_renewal": 2
+      }
+    },
+    {
+      "query_id": "q28",
+      "category": "mixed",
+      "query": "parent window 증분 인덱싱 성능 개선",
+      "relevant": {
+        "ep35_incremental_sync_tail": 2
+      }
+    },
+    {
+      "query_id": "q29",
+      "category": "mixed",
+      "query": "Rocchio 피드백에서 비관련 문서 가중치를 줄이는 이유",
+      "relevant": {
+        "ep39_rocchio_feedback": 2
+      }
+    },
+    {
+      "query_id": "q30",
+      "category": "mixed",
+      "query": "교토 멘야 이노이치 라멘 웨이팅 팁",
+      "relevant": {
+        "ep29_kyoto_ramen": 2
+      }
+    }
+  ]
+}

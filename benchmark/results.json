@@ -1,0 +1,2203 @@
+{
+  "binary": "target/release/lazykatok",
+  "embedder": "local",
+  "corpus": {
+    "messages": 129,
+    "episodes": 40,
+    "queries": 30
+  },
+  "timings_ms": {
+    "sync": 20.12,
+    "index": 1812.27
+  },
+  "overall": {
+    "keyword": {
+      "n": 30,
+      "p_at_1": 0.3333,
+      "p_at_3": 0.1111,
+      "p_at_5": 0.0667,
+      "mrr": 0.3333,
+      "ndcg_at_5": 0.3333,
+      "ndcg_at_10": 0.3333,
+      "latency_median_ms": 8.77,
+      "latency_mean_ms": 9.08,
+      "latency_p95_ms": 11.39
+    },
+    "bm25": {
+      "n": 30,
+      "p_at_1": 0.2,
+      "p_at_3": 0.0667,
+      "p_at_5": 0.04,
+      "mrr": 0.2,
+      "ndcg_at_5": 0.2,
+      "ndcg_at_10": 0.2,
+      "latency_median_ms": 8.2,
+      "latency_mean_ms": 8.28,
+      "latency_p95_ms": 9.3
+    },
+    "semantic": {
+      "n": 30,
+      "p_at_1": 0.9667,
+      "p_at_3": 0.3222,
+      "p_at_5": 0.2,
+      "mrr": 0.9733,
+      "ndcg_at_5": 0.9796,
+      "ndcg_at_10": 0.9796,
+      "latency_median_ms": 744.76,
+      "latency_mean_ms": 751.4,
+      "latency_p95_ms": 886.99
+    },
+    "hybrid": {
+      "n": 30,
+      "p_at_1": 0.9667,
+      "p_at_3": 0.3222,
+      "p_at_5": 0.2,
+      "mrr": 0.9733,
+      "ndcg_at_5": 0.9796,
+      "ndcg_at_10": 0.9796,
+      "latency_median_ms": 719.63,
+      "latency_mean_ms": 731.05,
+      "latency_p95_ms": 843.54
+    }
+  },
+  "by_category": {
+    "exact-term": {
+      "keyword": {
+        "n": 10,
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_median_ms": 9.07,
+        "latency_mean_ms": 9.59,
+        "latency_p95_ms": 11.98
+      },
+      "bm25": {
+        "n": 10,
+        "p_at_1": 0.6,
+        "p_at_3": 0.2,
+        "p_at_5": 0.12,
+        "mrr": 0.6,
+        "ndcg_at_5": 0.6,
+        "ndcg_at_10": 0.6,
+        "latency_median_ms": 8.61,
+        "latency_mean_ms": 8.57,
+        "latency_p95_ms": 9.3
+      },
+      "semantic": {
+        "n": 10,
+        "p_at_1": 0.9,
+        "p_at_3": 0.3,
+        "p_at_5": 0.2,
+        "mrr": 0.92,
+        "ndcg_at_5": 0.9387,
+        "ndcg_at_10": 0.9387,
+        "latency_median_ms": 738.88,
+        "latency_mean_ms": 770.32,
+        "latency_p95_ms": 1092.01
+      },
+      "hybrid": {
+        "n": 10,
+        "p_at_1": 0.9,
+        "p_at_3": 0.3,
+        "p_at_5": 0.2,
+        "mrr": 0.92,
+        "ndcg_at_5": 0.9387,
+        "ndcg_at_10": 0.9387,
+        "latency_median_ms": 731.98,
+        "latency_mean_ms": 744.8,
+        "latency_p95_ms": 867.01
+      }
+    },
+    "paraphrase": {
+      "keyword": {
+        "n": 10,
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_median_ms": 8.66,
+        "latency_mean_ms": 8.98,
+        "latency_p95_ms": 10.93
+      },
+      "bm25": {
+        "n": 10,
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_median_ms": 8.15,
+        "latency_mean_ms": 8.19,
+        "latency_p95_ms": 9.16
+      },
+      "semantic": {
+        "n": 10,
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_median_ms": 751.68,
+        "latency_mean_ms": 747.11,
+        "latency_p95_ms": 799.53
+      },
+      "hybrid": {
+        "n": 10,
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_median_ms": 721.74,
+        "latency_mean_ms": 730.71,
+        "latency_p95_ms": 809.73
+      }
+    },
+    "mixed": {
+      "keyword": {
+        "n": 10,
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_median_ms": 8.39,
+        "latency_mean_ms": 8.67,
+        "latency_p95_ms": 11.39
+      },
+      "bm25": {
+        "n": 10,
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_median_ms": 7.53,
+        "latency_mean_ms": 8.07,
+        "latency_p95_ms": 10.93
+      },
+      "semantic": {
+        "n": 10,
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_median_ms": 720.49,
+        "latency_mean_ms": 736.77,
+        "latency_p95_ms": 886.99
+      },
+      "hybrid": {
+        "n": 10,
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_median_ms": 689.32,
+        "latency_mean_ms": 717.64,
+        "latency_p95_ms": 843.54
+      }
+    }
+  },
+  "zero_network": {
+    "keyword": {
+      "passed": true,
+      "method": "macos_sandbox_deny_network",
+      "hit_count": 1,
+      "latency_ms": 16.8
+    },
+    "bm25": {
+      "passed": true,
+      "method": "macos_sandbox_deny_network",
+      "hit_count": 1,
+      "latency_ms": 16.71
+    },
+    "semantic": {
+      "passed": true,
+      "method": "macos_sandbox_deny_network",
+      "hit_count": 5,
+      "latency_ms": 817.64
+    },
+    "hybrid": {
+      "passed": true,
+      "method": "macos_sandbox_deny_network",
+      "hit_count": 5,
+      "latency_ms": 746.16
+    }
+  },
+  "per_query": {
+    "keyword": [
+      {
+        "query_id": "q01",
+        "category": "exact-term",
+        "query": "3333-00-9182741",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 8.73,
+        "top_episodes": [
+          "ep01_dinner_account"
+        ]
+      },
+      {
+        "query_id": "q02",
+        "category": "exact-term",
+        "query": "ERR-5042",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 8.35,
+        "top_episodes": [
+          "ep03_prod_err5042"
+        ]
+      },
+      {
+        "query_id": "q03",
+        "category": "exact-term",
+        "query": "B2-407",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 10.87,
+        "top_episodes": [
+          "ep02_parking_code"
+        ]
+      },
+      {
+        "query_id": "q04",
+        "category": "exact-term",
+        "query": "LabGuest-5G",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 9.17,
+        "top_episodes": [
+          "ep04_wifi_guest"
+        ]
+      },
+      {
+        "query_id": "q05",
+        "category": "exact-term",
+        "query": "KE-1209",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 8.63,
+        "top_episodes": [
+          "ep06_jeju_flight"
+        ]
+      },
+      {
+        "query_id": "q06",
+        "category": "exact-term",
+        "query": "cipher_compatibility",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 8.98,
+        "top_episodes": [
+          "ep08_sqlcipher_pragma"
+        ]
+      },
+      {
+        "query_id": "q07",
+        "category": "exact-term",
+        "query": "exit code 137",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 11.18,
+        "top_episodes": [
+          "ep10_docker_oom"
+        ]
+      },
+      {
+        "query_id": "q08",
+        "category": "exact-term",
+        "query": "10.20.0.0/16",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 8.81,
+        "top_episodes": [
+          "ep26_vpn_split_tunnel"
+        ]
+      },
+      {
+        "query_id": "q09",
+        "category": "exact-term",
+        "query": "KATOK_EMBED_URL",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 9.17,
+        "top_episodes": [
+          "ep33_embedding_model_swap"
+        ]
+      },
+      {
+        "query_id": "q10",
+        "category": "exact-term",
+        "query": "PR-418",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 11.98,
+        "top_episodes": [
+          "ep03_prod_err5042"
+        ]
+      },
+      {
+        "query_id": "q11",
+        "category": "paraphrase",
+        "query": "회식비 입금할 은행 계좌 어디로 보내야 해",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 10.93,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q12",
+        "category": "paraphrase",
+        "query": "아파트 현관문 들어가는 숫자 코드 뭐였지",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.81,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q13",
+        "category": "paraphrase",
+        "query": "반려묘가 밤에 아플 때 갈 수 있는 야간 병원",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.3,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q14",
+        "category": "paraphrase",
+        "query": "임대료 세금 환급 신청할 때 필요한 증빙 자료",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.51,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q15",
+        "category": "paraphrase",
+        "query": "노트북 충전이 너무 빨리 닳아서 수리 맡기는 비용",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 9.07,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q16",
+        "category": "paraphrase",
+        "query": "두 가지 검색 순위 리스트를 점수 정규화 없이 합치는 방법",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 9.04,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q17",
+        "category": "paraphrase",
+        "query": "해외 출장 전 전자여행허가 신청 시기",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.39,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q18",
+        "category": "paraphrase",
+        "query": "오래된 채팅 첨부 문서가 사라지기 전에 미리 백업하는 이유",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.25,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q19",
+        "category": "paraphrase",
+        "query": "검색 출력에서 개인정보가 노출되지 않게 가리는 기능",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.51,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q20",
+        "category": "paraphrase",
+        "query": "주방 배관 물 새는 문제 수리 책임",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 10.04,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q21",
+        "category": "mixed",
+        "query": "ProctorU 시험 마감 시간과 준비물",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 9.5,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q22",
+        "category": "mixed",
+        "query": "SQLCipher 암호화 키 유도 속도 문제",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.78,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q23",
+        "category": "mixed",
+        "query": "FTS5 한국어 검색 한계와 보완 방법",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.73,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q24",
+        "category": "mixed",
+        "query": "macos-15 CI 러너 변경과 clippy 검사",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 9.26,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q25",
+        "category": "mixed",
+        "query": "WireGuard 속도 저하 해결하는 라우팅 설정",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.61,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q26",
+        "category": "mixed",
+        "query": "nDCG가 MAP과 다른 점과 등급별 가중치",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.55,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q27",
+        "category": "mixed",
+        "query": "Let's Encrypt 인증서 만료 알람과 DNS 갱신",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.24,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q28",
+        "category": "mixed",
+        "query": "parent window 증분 인덱싱 성능 개선",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.55,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q29",
+        "category": "mixed",
+        "query": "Rocchio 피드백에서 비관련 문서 가중치를 줄이는 이유",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.05,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q30",
+        "category": "mixed",
+        "query": "교토 멘야 이노이치 라멘 웨이팅 팁",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 11.39,
+        "top_episodes": []
+      }
+    ],
+    "bm25": [
+      {
+        "query_id": "q01",
+        "category": "exact-term",
+        "query": "3333-00-9182741",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 8.2,
+        "top_episodes": [
+          "ep01_dinner_account"
+        ]
+      },
+      {
+        "query_id": "q02",
+        "category": "exact-term",
+        "query": "ERR-5042",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 8.18,
+        "top_episodes": [
+          "ep03_prod_err5042"
+        ]
+      },
+      {
+        "query_id": "q03",
+        "category": "exact-term",
+        "query": "B2-407",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.58,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q04",
+        "category": "exact-term",
+        "query": "LabGuest-5G",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 9.3,
+        "top_episodes": [
+          "ep04_wifi_guest"
+        ]
+      },
+      {
+        "query_id": "q05",
+        "category": "exact-term",
+        "query": "KE-1209",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 8.27,
+        "top_episodes": [
+          "ep06_jeju_flight"
+        ]
+      },
+      {
+        "query_id": "q06",
+        "category": "exact-term",
+        "query": "cipher_compatibility",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 7.98,
+        "top_episodes": [
+          "ep08_sqlcipher_pragma"
+        ]
+      },
+      {
+        "query_id": "q07",
+        "category": "exact-term",
+        "query": "exit code 137",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 9.11,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q08",
+        "category": "exact-term",
+        "query": "10.20.0.0/16",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 8.64,
+        "top_episodes": [
+          "ep26_vpn_split_tunnel"
+        ]
+      },
+      {
+        "query_id": "q09",
+        "category": "exact-term",
+        "query": "KATOK_EMBED_URL",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.66,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q10",
+        "category": "exact-term",
+        "query": "PR-418",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.82,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q11",
+        "category": "paraphrase",
+        "query": "회식비 입금할 은행 계좌 어디로 보내야 해",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 9.16,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q12",
+        "category": "paraphrase",
+        "query": "아파트 현관문 들어가는 숫자 코드 뭐였지",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.33,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q13",
+        "category": "paraphrase",
+        "query": "반려묘가 밤에 아플 때 갈 수 있는 야간 병원",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.38,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q14",
+        "category": "paraphrase",
+        "query": "임대료 세금 환급 신청할 때 필요한 증빙 자료",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.2,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q15",
+        "category": "paraphrase",
+        "query": "노트북 충전이 너무 빨리 닳아서 수리 맡기는 비용",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.92,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q16",
+        "category": "paraphrase",
+        "query": "두 가지 검색 순위 리스트를 점수 정규화 없이 합치는 방법",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.1,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q17",
+        "category": "paraphrase",
+        "query": "해외 출장 전 전자여행허가 신청 시기",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.48,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q18",
+        "category": "paraphrase",
+        "query": "오래된 채팅 첨부 문서가 사라지기 전에 미리 백업하는 이유",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.1,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q19",
+        "category": "paraphrase",
+        "query": "검색 출력에서 개인정보가 노출되지 않게 가리는 기능",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.63,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q20",
+        "category": "paraphrase",
+        "query": "주방 배관 물 새는 문제 수리 책임",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.57,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q21",
+        "category": "mixed",
+        "query": "ProctorU 시험 마감 시간과 준비물",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.31,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q22",
+        "category": "mixed",
+        "query": "SQLCipher 암호화 키 유도 속도 문제",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.32,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q23",
+        "category": "mixed",
+        "query": "FTS5 한국어 검색 한계와 보완 방법",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.3,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q24",
+        "category": "mixed",
+        "query": "macos-15 CI 러너 변경과 clippy 검사",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.34,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q25",
+        "category": "mixed",
+        "query": "WireGuard 속도 저하 해결하는 라우팅 설정",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.9,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q26",
+        "category": "mixed",
+        "query": "nDCG가 MAP과 다른 점과 등급별 가중치",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 10.93,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q27",
+        "category": "mixed",
+        "query": "Let's Encrypt 인증서 만료 알람과 DNS 갱신",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.53,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q28",
+        "category": "mixed",
+        "query": "parent window 증분 인덱싱 성능 개선",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.47,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q29",
+        "category": "mixed",
+        "query": "Rocchio 피드백에서 비관련 문서 가중치를 줄이는 이유",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.53,
+        "top_episodes": []
+      },
+      {
+        "query_id": "q30",
+        "category": "mixed",
+        "query": "교토 멘야 이노이치 라멘 웨이팅 팁",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 9.03,
+        "top_episodes": []
+      }
+    ],
+    "semantic": [
+      {
+        "query_id": "q01",
+        "category": "exact-term",
+        "query": "3333-00-9182741",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 696.9,
+        "top_episodes": [
+          "ep01_dinner_account",
+          "ep25_bookclub_schedule",
+          "ep04_wifi_guest",
+          "ep18_coffee_beans",
+          "ep15_birthday_cake"
+        ]
+      },
+      {
+        "query_id": "q02",
+        "category": "exact-term",
+        "query": "ERR-5042",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 721.59,
+        "top_episodes": [
+          "ep03_prod_err5042",
+          "ep04_wifi_guest",
+          "ep37_transcript_markdown",
+          "ep32_ssl_cert_renewal",
+          "ep10_docker_oom"
+        ]
+      },
+      {
+        "query_id": "q03",
+        "category": "exact-term",
+        "query": "B2-407",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 1092.01,
+        "top_episodes": [
+          "ep02_parking_code",
+          "ep10_docker_oom",
+          "ep04_wifi_guest",
+          "ep32_ssl_cert_renewal",
+          "ep37_transcript_markdown"
+        ]
+      },
+      {
+        "query_id": "q04",
+        "category": "exact-term",
+        "query": "LabGuest-5G",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 816.26,
+        "top_episodes": [
+          "ep04_wifi_guest",
+          "ep26_vpn_split_tunnel",
+          "ep24_gpu_ssh_setup",
+          "ep33_embedding_model_swap",
+          "ep32_ssl_cert_renewal"
+        ]
+      },
+      {
+        "query_id": "q05",
+        "category": "exact-term",
+        "query": "KE-1209",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 749.91,
+        "top_episodes": [
+          "ep06_jeju_flight",
+          "ep02_parking_code",
+          "ep08_sqlcipher_pragma",
+          "ep40_keyboard_switch",
+          "ep10_docker_oom"
+        ]
+      },
+      {
+        "query_id": "q06",
+        "category": "exact-term",
+        "query": "cipher_compatibility",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 646.15,
+        "top_episodes": [
+          "ep08_sqlcipher_pragma",
+          "ep33_embedding_model_swap",
+          "ep20_rust_clippy_ci",
+          "ep24_gpu_ssh_setup",
+          "ep40_keyboard_switch"
+        ]
+      },
+      {
+        "query_id": "q07",
+        "category": "exact-term",
+        "query": "exit code 137",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 731.07,
+        "top_episodes": [
+          "ep10_docker_oom",
+          "ep37_transcript_markdown",
+          "ep20_rust_clippy_ci",
+          "ep03_prod_err5042",
+          "ep32_ssl_cert_renewal"
+        ]
+      },
+      {
+        "query_id": "q08",
+        "category": "exact-term",
+        "query": "10.20.0.0/16",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 735.35,
+        "top_episodes": [
+          "ep26_vpn_split_tunnel",
+          "ep04_wifi_guest",
+          "ep32_ssl_cert_renewal",
+          "ep24_gpu_ssh_setup",
+          "ep37_transcript_markdown"
+        ]
+      },
+      {
+        "query_id": "q09",
+        "category": "exact-term",
+        "query": "KATOK_EMBED_URL",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 742.41,
+        "top_episodes": [
+          "ep33_embedding_model_swap",
+          "ep28_kakaotalk_cdn_expiry",
+          "ep37_transcript_markdown",
+          "ep04_wifi_guest",
+          "ep24_gpu_ssh_setup"
+        ]
+      },
+      {
+        "query_id": "q10",
+        "category": "exact-term",
+        "query": "PR-418",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.2,
+        "mrr": 0.2,
+        "ndcg_at_5": 0.38685280723454163,
+        "ndcg_at_10": 0.38685280723454163,
+        "latency_ms": 771.56,
+        "top_episodes": [
+          "ep37_transcript_markdown",
+          "ep08_sqlcipher_pragma",
+          "ep05_cs410_midterm",
+          "ep02_parking_code",
+          "ep03_prod_err5042"
+        ]
+      },
+      {
+        "query_id": "q11",
+        "category": "paraphrase",
+        "query": "회식비 입금할 은행 계좌 어디로 보내야 해",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 769.25,
+        "top_episodes": [
+          "ep01_dinner_account",
+          "ep12_tax_receipt",
+          "ep38_recycle_day",
+          "ep36_car_insurance",
+          "ep37_transcript_markdown"
+        ]
+      },
+      {
+        "query_id": "q12",
+        "category": "paraphrase",
+        "query": "아파트 현관문 들어가는 숫자 코드 뭐였지",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 648.57,
+        "top_episodes": [
+          "ep02_parking_code",
+          "ep04_wifi_guest",
+          "ep31_water_leak_repair",
+          "ep06_jeju_flight",
+          "ep40_keyboard_switch"
+        ]
+      },
+      {
+        "query_id": "q13",
+        "category": "paraphrase",
+        "query": "반려묘가 밤에 아플 때 갈 수 있는 야간 병원",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 742.53,
+        "top_episodes": [
+          "ep11_cat_hospital",
+          "ep07_dental_clinic",
+          "ep38_recycle_day",
+          "ep13_laptop_battery",
+          "ep31_water_leak_repair"
+        ]
+      },
+      {
+        "query_id": "q14",
+        "category": "paraphrase",
+        "query": "임대료 세금 환급 신청할 때 필요한 증빙 자료",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 724.47,
+        "top_episodes": [
+          "ep12_tax_receipt",
+          "ep36_car_insurance",
+          "ep16_visa_renewal",
+          "ep28_kakaotalk_cdn_expiry",
+          "ep09_gym_locker"
+        ]
+      },
+      {
+        "query_id": "q15",
+        "category": "paraphrase",
+        "query": "노트북 충전이 너무 빨리 닳아서 수리 맡기는 비용",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 719.01,
+        "top_episodes": [
+          "ep13_laptop_battery",
+          "ep10_docker_oom",
+          "ep31_water_leak_repair",
+          "ep19_parcel_locker",
+          "ep24_gpu_ssh_setup"
+        ]
+      },
+      {
+        "query_id": "q16",
+        "category": "paraphrase",
+        "query": "두 가지 검색 순위 리스트를 점수 정규화 없이 합치는 방법",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 794.44,
+        "top_episodes": [
+          "ep14_rrf_fusion",
+          "ep22_fts5_tokenizer",
+          "ep37_transcript_markdown",
+          "ep30_ndcg_formula",
+          "ep33_embedding_model_swap"
+        ]
+      },
+      {
+        "query_id": "q17",
+        "category": "paraphrase",
+        "query": "해외 출장 전 전자여행허가 신청 시기",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 756.38,
+        "top_episodes": [
+          "ep16_visa_renewal",
+          "ep12_tax_receipt",
+          "ep36_car_insurance",
+          "ep06_jeju_flight",
+          "ep05_cs410_midterm"
+        ]
+      },
+      {
+        "query_id": "q18",
+        "category": "paraphrase",
+        "query": "오래된 채팅 첨부 문서가 사라지기 전에 미리 백업하는 이유",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 769.93,
+        "top_episodes": [
+          "ep28_kakaotalk_cdn_expiry",
+          "ep37_transcript_markdown",
+          "ep35_incremental_sync_tail",
+          "ep33_embedding_model_swap",
+          "ep17_db_migration_rollback"
+        ]
+      },
+      {
+        "query_id": "q19",
+        "category": "paraphrase",
+        "query": "검색 출력에서 개인정보가 노출되지 않게 가리는 기능",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 799.53,
+        "top_episodes": [
+          "ep27_privacy_redaction",
+          "ep22_fts5_tokenizer",
+          "ep37_transcript_markdown",
+          "ep14_rrf_fusion",
+          "ep33_embedding_model_swap"
+        ]
+      },
+      {
+        "query_id": "q20",
+        "category": "paraphrase",
+        "query": "주방 배관 물 새는 문제 수리 책임",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 746.99,
+        "top_episodes": [
+          "ep31_water_leak_repair",
+          "ep10_docker_oom",
+          "ep13_laptop_battery",
+          "ep03_prod_err5042",
+          "ep23_aircon_cleaning"
+        ]
+      },
+      {
+        "query_id": "q21",
+        "category": "mixed",
+        "query": "ProctorU 시험 마감 시간과 준비물",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 755.82,
+        "top_episodes": [
+          "ep05_cs410_midterm",
+          "ep16_visa_renewal",
+          "ep37_transcript_markdown",
+          "ep38_recycle_day",
+          "ep28_kakaotalk_cdn_expiry"
+        ]
+      },
+      {
+        "query_id": "q22",
+        "category": "mixed",
+        "query": "SQLCipher 암호화 키 유도 속도 문제",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 643.52,
+        "top_episodes": [
+          "ep08_sqlcipher_pragma",
+          "ep26_vpn_split_tunnel",
+          "ep24_gpu_ssh_setup",
+          "ep22_fts5_tokenizer",
+          "ep17_db_migration_rollback"
+        ]
+      },
+      {
+        "query_id": "q23",
+        "category": "mixed",
+        "query": "FTS5 한국어 검색 한계와 보완 방법",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 838.31,
+        "top_episodes": [
+          "ep22_fts5_tokenizer",
+          "ep14_rrf_fusion",
+          "ep10_docker_oom",
+          "ep33_embedding_model_swap",
+          "ep32_ssl_cert_renewal"
+        ]
+      },
+      {
+        "query_id": "q24",
+        "category": "mixed",
+        "query": "macos-15 CI 러너 변경과 clippy 검사",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 886.99,
+        "top_episodes": [
+          "ep20_rust_clippy_ci",
+          "ep24_gpu_ssh_setup",
+          "ep10_docker_oom",
+          "ep08_sqlcipher_pragma",
+          "ep26_vpn_split_tunnel"
+        ]
+      },
+      {
+        "query_id": "q25",
+        "category": "mixed",
+        "query": "WireGuard 속도 저하 해결하는 라우팅 설정",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 651.99,
+        "top_episodes": [
+          "ep26_vpn_split_tunnel",
+          "ep35_incremental_sync_tail",
+          "ep17_db_migration_rollback",
+          "ep24_gpu_ssh_setup",
+          "ep03_prod_err5042"
+        ]
+      },
+      {
+        "query_id": "q26",
+        "category": "mixed",
+        "query": "nDCG가 MAP과 다른 점과 등급별 가중치",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 760.08,
+        "top_episodes": [
+          "ep30_ndcg_formula",
+          "ep14_rrf_fusion",
+          "ep24_gpu_ssh_setup",
+          "ep39_rocchio_feedback",
+          "ep22_fts5_tokenizer"
+        ]
+      },
+      {
+        "query_id": "q27",
+        "category": "mixed",
+        "query": "Let's Encrypt 인증서 만료 알람과 DNS 갱신",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 668.16,
+        "top_episodes": [
+          "ep32_ssl_cert_renewal",
+          "ep28_kakaotalk_cdn_expiry",
+          "ep16_visa_renewal",
+          "ep26_vpn_split_tunnel",
+          "ep10_docker_oom"
+        ]
+      },
+      {
+        "query_id": "q28",
+        "category": "mixed",
+        "query": "parent window 증분 인덱싱 성능 개선",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 685.15,
+        "top_episodes": [
+          "ep35_incremental_sync_tail",
+          "ep08_sqlcipher_pragma",
+          "ep26_vpn_split_tunnel",
+          "ep22_fts5_tokenizer",
+          "ep14_rrf_fusion"
+        ]
+      },
+      {
+        "query_id": "q29",
+        "category": "mixed",
+        "query": "Rocchio 피드백에서 비관련 문서 가중치를 줄이는 이유",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 656.95,
+        "top_episodes": [
+          "ep39_rocchio_feedback",
+          "ep30_ndcg_formula",
+          "ep14_rrf_fusion",
+          "ep35_incremental_sync_tail",
+          "ep33_embedding_model_swap"
+        ]
+      },
+      {
+        "query_id": "q30",
+        "category": "mixed",
+        "query": "교토 멘야 이노이치 라멘 웨이팅 팁",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 820.71,
+        "top_episodes": [
+          "ep29_kyoto_ramen",
+          "ep06_jeju_flight",
+          "ep34_team_lunch_seolleongtang",
+          "ep16_visa_renewal",
+          "ep13_laptop_battery"
+        ]
+      }
+    ],
+    "hybrid": [
+      {
+        "query_id": "q01",
+        "category": "exact-term",
+        "query": "3333-00-9182741",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 693.3,
+        "top_episodes": [
+          "ep01_dinner_account",
+          "ep25_bookclub_schedule",
+          "ep04_wifi_guest",
+          "ep18_coffee_beans",
+          "ep15_birthday_cake"
+        ]
+      },
+      {
+        "query_id": "q02",
+        "category": "exact-term",
+        "query": "ERR-5042",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 748.75,
+        "top_episodes": [
+          "ep03_prod_err5042",
+          "ep04_wifi_guest",
+          "ep37_transcript_markdown",
+          "ep32_ssl_cert_renewal",
+          "ep10_docker_oom"
+        ]
+      },
+      {
+        "query_id": "q03",
+        "category": "exact-term",
+        "query": "B2-407",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 763.06,
+        "top_episodes": [
+          "ep02_parking_code",
+          "ep10_docker_oom",
+          "ep04_wifi_guest",
+          "ep32_ssl_cert_renewal",
+          "ep37_transcript_markdown"
+        ]
+      },
+      {
+        "query_id": "q04",
+        "category": "exact-term",
+        "query": "LabGuest-5G",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 725.73,
+        "top_episodes": [
+          "ep04_wifi_guest",
+          "ep26_vpn_split_tunnel",
+          "ep24_gpu_ssh_setup",
+          "ep33_embedding_model_swap",
+          "ep32_ssl_cert_renewal"
+        ]
+      },
+      {
+        "query_id": "q05",
+        "category": "exact-term",
+        "query": "KE-1209",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 715.71,
+        "top_episodes": [
+          "ep06_jeju_flight",
+          "ep02_parking_code",
+          "ep08_sqlcipher_pragma",
+          "ep40_keyboard_switch",
+          "ep10_docker_oom"
+        ]
+      },
+      {
+        "query_id": "q06",
+        "category": "exact-term",
+        "query": "cipher_compatibility",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 680.34,
+        "top_episodes": [
+          "ep08_sqlcipher_pragma",
+          "ep33_embedding_model_swap",
+          "ep20_rust_clippy_ci",
+          "ep24_gpu_ssh_setup",
+          "ep40_keyboard_switch"
+        ]
+      },
+      {
+        "query_id": "q07",
+        "category": "exact-term",
+        "query": "exit code 137",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 717.66,
+        "top_episodes": [
+          "ep10_docker_oom",
+          "ep37_transcript_markdown",
+          "ep20_rust_clippy_ci",
+          "ep03_prod_err5042",
+          "ep32_ssl_cert_renewal"
+        ]
+      },
+      {
+        "query_id": "q08",
+        "category": "exact-term",
+        "query": "10.20.0.0/16",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 738.22,
+        "top_episodes": [
+          "ep26_vpn_split_tunnel",
+          "ep04_wifi_guest",
+          "ep32_ssl_cert_renewal",
+          "ep24_gpu_ssh_setup",
+          "ep37_transcript_markdown"
+        ]
+      },
+      {
+        "query_id": "q09",
+        "category": "exact-term",
+        "query": "KATOK_EMBED_URL",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 867.01,
+        "top_episodes": [
+          "ep33_embedding_model_swap",
+          "ep28_kakaotalk_cdn_expiry",
+          "ep37_transcript_markdown",
+          "ep04_wifi_guest",
+          "ep24_gpu_ssh_setup"
+        ]
+      },
+      {
+        "query_id": "q10",
+        "category": "exact-term",
+        "query": "PR-418",
+        "p_at_1": 0.0,
+        "p_at_3": 0.0,
+        "p_at_5": 0.2,
+        "mrr": 0.2,
+        "ndcg_at_5": 0.38685280723454163,
+        "ndcg_at_10": 0.38685280723454163,
+        "latency_ms": 798.26,
+        "top_episodes": [
+          "ep37_transcript_markdown",
+          "ep08_sqlcipher_pragma",
+          "ep05_cs410_midterm",
+          "ep02_parking_code",
+          "ep03_prod_err5042"
+        ]
+      },
+      {
+        "query_id": "q11",
+        "category": "paraphrase",
+        "query": "회식비 입금할 은행 계좌 어디로 보내야 해",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 699.86,
+        "top_episodes": [
+          "ep01_dinner_account",
+          "ep12_tax_receipt",
+          "ep38_recycle_day",
+          "ep36_car_insurance",
+          "ep37_transcript_markdown"
+        ]
+      },
+      {
+        "query_id": "q12",
+        "category": "paraphrase",
+        "query": "아파트 현관문 들어가는 숫자 코드 뭐였지",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 691.23,
+        "top_episodes": [
+          "ep02_parking_code",
+          "ep04_wifi_guest",
+          "ep31_water_leak_repair",
+          "ep06_jeju_flight",
+          "ep40_keyboard_switch"
+        ]
+      },
+      {
+        "query_id": "q13",
+        "category": "paraphrase",
+        "query": "반려묘가 밤에 아플 때 갈 수 있는 야간 병원",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 706.92,
+        "top_episodes": [
+          "ep11_cat_hospital",
+          "ep07_dental_clinic",
+          "ep38_recycle_day",
+          "ep13_laptop_battery",
+          "ep31_water_leak_repair"
+        ]
+      },
+      {
+        "query_id": "q14",
+        "category": "paraphrase",
+        "query": "임대료 세금 환급 신청할 때 필요한 증빙 자료",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 725.78,
+        "top_episodes": [
+          "ep12_tax_receipt",
+          "ep36_car_insurance",
+          "ep16_visa_renewal",
+          "ep28_kakaotalk_cdn_expiry",
+          "ep09_gym_locker"
+        ]
+      },
+      {
+        "query_id": "q15",
+        "category": "paraphrase",
+        "query": "노트북 충전이 너무 빨리 닳아서 수리 맡기는 비용",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 721.86,
+        "top_episodes": [
+          "ep13_laptop_battery",
+          "ep10_docker_oom",
+          "ep31_water_leak_repair",
+          "ep19_parcel_locker",
+          "ep24_gpu_ssh_setup"
+        ]
+      },
+      {
+        "query_id": "q16",
+        "category": "paraphrase",
+        "query": "두 가지 검색 순위 리스트를 점수 정규화 없이 합치는 방법",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 789.3,
+        "top_episodes": [
+          "ep14_rrf_fusion",
+          "ep22_fts5_tokenizer",
+          "ep37_transcript_markdown",
+          "ep30_ndcg_formula",
+          "ep33_embedding_model_swap"
+        ]
+      },
+      {
+        "query_id": "q17",
+        "category": "paraphrase",
+        "query": "해외 출장 전 전자여행허가 신청 시기",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 809.73,
+        "top_episodes": [
+          "ep16_visa_renewal",
+          "ep12_tax_receipt",
+          "ep36_car_insurance",
+          "ep06_jeju_flight",
+          "ep05_cs410_midterm"
+        ]
+      },
+      {
+        "query_id": "q18",
+        "category": "paraphrase",
+        "query": "오래된 채팅 첨부 문서가 사라지기 전에 미리 백업하는 이유",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 716.12,
+        "top_episodes": [
+          "ep28_kakaotalk_cdn_expiry",
+          "ep37_transcript_markdown",
+          "ep35_incremental_sync_tail",
+          "ep33_embedding_model_swap",
+          "ep17_db_migration_rollback"
+        ]
+      },
+      {
+        "query_id": "q19",
+        "category": "paraphrase",
+        "query": "검색 출력에서 개인정보가 노출되지 않게 가리는 기능",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 721.61,
+        "top_episodes": [
+          "ep27_privacy_redaction",
+          "ep22_fts5_tokenizer",
+          "ep37_transcript_markdown",
+          "ep14_rrf_fusion",
+          "ep33_embedding_model_swap"
+        ]
+      },
+      {
+        "query_id": "q20",
+        "category": "paraphrase",
+        "query": "주방 배관 물 새는 문제 수리 책임",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 724.69,
+        "top_episodes": [
+          "ep31_water_leak_repair",
+          "ep10_docker_oom",
+          "ep13_laptop_battery",
+          "ep03_prod_err5042",
+          "ep23_aircon_cleaning"
+        ]
+      },
+      {
+        "query_id": "q21",
+        "category": "mixed",
+        "query": "ProctorU 시험 마감 시간과 준비물",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 678.57,
+        "top_episodes": [
+          "ep05_cs410_midterm",
+          "ep16_visa_renewal",
+          "ep37_transcript_markdown",
+          "ep38_recycle_day",
+          "ep28_kakaotalk_cdn_expiry"
+        ]
+      },
+      {
+        "query_id": "q22",
+        "category": "mixed",
+        "query": "SQLCipher 암호화 키 유도 속도 문제",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 646.45,
+        "top_episodes": [
+          "ep08_sqlcipher_pragma",
+          "ep26_vpn_split_tunnel",
+          "ep24_gpu_ssh_setup",
+          "ep22_fts5_tokenizer",
+          "ep17_db_migration_rollback"
+        ]
+      },
+      {
+        "query_id": "q23",
+        "category": "mixed",
+        "query": "FTS5 한국어 검색 한계와 보완 방법",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 843.54,
+        "top_episodes": [
+          "ep22_fts5_tokenizer",
+          "ep14_rrf_fusion",
+          "ep10_docker_oom",
+          "ep33_embedding_model_swap",
+          "ep32_ssl_cert_renewal"
+        ]
+      },
+      {
+        "query_id": "q24",
+        "category": "mixed",
+        "query": "macos-15 CI 러너 변경과 clippy 검사",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 687.23,
+        "top_episodes": [
+          "ep20_rust_clippy_ci",
+          "ep24_gpu_ssh_setup",
+          "ep10_docker_oom",
+          "ep08_sqlcipher_pragma",
+          "ep26_vpn_split_tunnel"
+        ]
+      },
+      {
+        "query_id": "q25",
+        "category": "mixed",
+        "query": "WireGuard 속도 저하 해결하는 라우팅 설정",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 764.15,
+        "top_episodes": [
+          "ep26_vpn_split_tunnel",
+          "ep35_incremental_sync_tail",
+          "ep17_db_migration_rollback",
+          "ep24_gpu_ssh_setup",
+          "ep03_prod_err5042"
+        ]
+      },
+      {
+        "query_id": "q26",
+        "category": "mixed",
+        "query": "nDCG가 MAP과 다른 점과 등급별 가중치",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 691.4,
+        "top_episodes": [
+          "ep30_ndcg_formula",
+          "ep14_rrf_fusion",
+          "ep24_gpu_ssh_setup",
+          "ep39_rocchio_feedback",
+          "ep22_fts5_tokenizer"
+        ]
+      },
+      {
+        "query_id": "q27",
+        "category": "mixed",
+        "query": "Let's Encrypt 인증서 만료 알람과 DNS 갱신",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 677.84,
+        "top_episodes": [
+          "ep32_ssl_cert_renewal",
+          "ep28_kakaotalk_cdn_expiry",
+          "ep16_visa_renewal",
+          "ep26_vpn_split_tunnel",
+          "ep10_docker_oom"
+        ]
+      },
+      {
+        "query_id": "q28",
+        "category": "mixed",
+        "query": "parent window 증분 인덱싱 성능 개선",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 684.79,
+        "top_episodes": [
+          "ep35_incremental_sync_tail",
+          "ep08_sqlcipher_pragma",
+          "ep26_vpn_split_tunnel",
+          "ep22_fts5_tokenizer",
+          "ep14_rrf_fusion"
+        ]
+      },
+      {
+        "query_id": "q29",
+        "category": "mixed",
+        "query": "Rocchio 피드백에서 비관련 문서 가중치를 줄이는 이유",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 810.55,
+        "top_episodes": [
+          "ep39_rocchio_feedback",
+          "ep30_ndcg_formula",
+          "ep14_rrf_fusion",
+          "ep35_incremental_sync_tail",
+          "ep33_embedding_model_swap"
+        ]
+      },
+      {
+        "query_id": "q30",
+        "category": "mixed",
+        "query": "교토 멘야 이노이치 라멘 웨이팅 팁",
+        "p_at_1": 1.0,
+        "p_at_3": 0.3333333333333333,
+        "p_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 691.89,
+        "top_episodes": [
+          "ep29_kyoto_ramen",
+          "ep06_jeju_flight",
+          "ep34_team_lunch_seolleongtang",
+          "ep16_visa_renewal",
+          "ep13_laptop_battery"
+        ]
+      }
+    ]
+  }
+}
