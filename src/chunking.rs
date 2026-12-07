@@ -39,7 +39,7 @@ impl Default for ChunkSettings {
 ///
 /// 2: `parent_id` now includes the segment ordinal (see `parent.rs`), so parents
 /// cut from one oversized chunk stop colliding.
-pub const CHUNKER_VERSION: i64 = 2;
+pub const CHUNKER_VERSION: i64 = 3;
 
 pub fn rebuild_chunks(archive: &Archive) -> Result<usize> {
     rebuild_chunks_with_settings(archive, ChunkSettings::default())

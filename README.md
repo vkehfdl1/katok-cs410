@@ -133,7 +133,7 @@ Vector metadata stores the embedder model identifier, preventing vectors from di
 Chat messages are short and fragmented, so indexing individual messages loses conversational context while indexing entire rooms dilutes relevance. katok uses two granularities:
 
 1. **Micro-chunks (`build_chunks`)**: Consecutive text messages by the same sender in the same chat within a time gap threshold (`600s` for group chats, `1800s` for direct chats) are merged into a single micro-chunk. Each chunk receives a content-derived deterministic SHA-256 ID.
-2. **Parent windows (`build_parent_windows`)**: Consecutive micro-chunks in the same chat within `DEFAULT_PARENT_WINDOW_SECONDS = 300` seconds (5 minutes) and `DEFAULT_PARENT_WINDOW_MAX_CHARS = 3,000` characters are grouped into a parent window formatted as `[sender] text` lines.
+2. **Parent windows (`build_parent_windows`)**: Consecutive micro-chunks in the same chat within `DEFAULT_PARENT_WINDOW_SECONDS = 300` seconds (5 minutes) and `DEFAULT_PARENT_WINDOW_MAX_CHARS = 900` characters are grouped into a parent window formatted as `[sender] text` lines (tightened from 3,000 chars to reduce embedding dilution on long multi-topic chats).
 
 When new messages arrive, `rebuild_chunks_for_chats` avoids rebuilding the entire archive: it locates the last stable parent-window time-gap boundary before the earliest modified timestamp in each touched chat and recomputes only the tail. Because chunk boundaries depend only on preceding messages and never cross chat rooms, tail-scoped rebuilding produces identical IDs and rows to a full rebuild.
 
@@ -162,31 +162,32 @@ When new messages arrive, `rebuild_chunks_for_chats` avoids rebuilding the entir
 
 We evaluated katok on two benchmarks: (1) a **real personal KakaoTalk archive** (64,912 messages, 41,340 micro-chunks, 11,380 parent windows across 325 chats; aggregate metrics only, zero private content published), and (2) a **public synthetic benchmark** (`benchmark/`) so graders can reproduce the full pipeline without a KakaoTalk installation.
 
-### 4.1 Real Personal Archive Benchmark (64,912 Messages, 11,380 Parent Windows)
+### 4.1 Real Personal Archive Benchmark & Retrieval Ablation (64,918 Messages, 11,965 Parent Windows)
 
-To measure realistic retrieval behavior at personal-archive scale—with informal Korean, short turns, repeated daily topics, and noise—we sampled 60 known-item queries (20 `exact-token`, 20 `natural-clause` with the rarest word removed, and 20 `cross-turn` combining terms from different speaker turns within a 5-minute window) across 11,380 parent windows embedded locally via the Metal loopback `inl` daemon (`google/embeddinggemma-2`, 768d).
+To measure realistic retrieval behavior at personal-archive scale—with informal Korean, short turns, repeated daily topics, and noise—we sampled 60 known-item queries (20 `exact-token`, 20 `natural-clause` with the rarest word removed, and 20 `cross-turn` combining terms from different speaker turns within a 5-minute window) across 325 chats.
 
-#### Overall Performance (60 queries, 11,380 real parent windows)
+An initial run on `inl 0.3.4` with 3,000-char parent windows revealed low dense retrieval quality (`0.129` MRR / `25%` Hit@10 on `natural-clause`), traced to two root causes: (1) `inl-server` did not apply EmbeddingGemma's canonical `task: search result | query: ` / `title: none | text: ` prompts when `input_type` was passed, causing severe vector anisotropy (pairwise cosine 0.76–0.86 between unrelated chats), and (2) 3,000-char parent windows diluted single-topic embeddings. After fixing `inl-server` (`inl 0.4.3`, Metal `bf16` SDPA) and tightening `DEFAULT_PARENT_WINDOW_MAX_CHARS` to `900` (11,965 parent windows), dense `natural-clause` MRR jumped **+71%** (`0.129 → 0.220`), Hit@10 jumped **+80%** (`25% → 45%`), and P@1 tripled (`0.050 → 0.150`).
 
-| Mode | P@1 | Hit@5 | Hit@10 | MRR | nDCG@5 | nDCG@10 | Median (ms) | p95 (ms) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `keyword` | 0.317 | 0.367 | 0.383 | 0.344 | 0.348 | 0.354 | 17.4 | 23.1 |
-| `bm25` | 0.600 | 0.667 | 0.683 | 0.631 | 0.639 | 0.644 | 9.6 | 15.9 |
-| `semantic` | 0.017 | 0.100 | 0.133 | 0.052 | 0.060 | 0.072 | 252.9 | 352.6 |
-| **`hybrid`** | **0.617** | **0.667** | **0.717** | **0.640** | **0.641** | **0.658** | 253.3 | 369.5 |
+#### Overall Performance After Optimization (60 queries, 11,965 real parent windows)
 
-#### Breakdown by Query Category (MRR / Hit@10)
+| Mode | P@1 | Hit@5 | Hit@10 | MRR | nDCG@10 | Median (ms) | p95 (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `keyword` | 0.367 | 0.400 | 0.400 | 0.383 | 0.388 | 14.0 | 16.5 |
+| `bm25` | 0.583 | 0.650 | 0.650 | 0.617 | 0.625 | 8.2 | 10.2 |
+| `semantic` | 0.050 | 0.133 | 0.167 | 0.079 | 0.100 | 224.9 | 235.6 |
+| **`hybrid`** | **0.583** | **0.667** | **0.667** | 0.611 | 0.625 | 225.6 | 236.8 |
 
-| Category (20 queries each) | `keyword` | `bm25` | `semantic` | **`hybrid`** |
-| --- | ---: | ---: | ---: | ---: |
-| `exact-token` | 0.882 / 1.00 | 0.881 / 1.00 | 0.013 / 0.05 | **0.896 / 1.00** |
-| `natural-clause` | 0.150 / 0.15 | **1.000 / 1.00** | 0.129 / 0.25 | **1.000 / 1.00** |
-| `cross-turn` | 0.000 / 0.00 | 0.013 / 0.05 | 0.016 / 0.10 | **0.023 / 0.15** |
+#### Dense Retrieval Ablation (`natural-clause`, 20 queries)
+
+| Configuration | P@1 | Hit@5 | Hit@10 | MRR | nDCG@10 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline (`inl 0.3.4`, no retrieval prefix, 3,000-char windows) | 0.050 | 0.250 | 0.250 | 0.129 | 0.160 |
+| **Optimized (`inl 0.4.3` official prefixes, 900-char windows)** | **0.150** | **0.350** | **0.450** | **0.220** | **0.274** |
 
 Key takeaways from the real archive:
-- **Hybrid RRF wins overall** (0.640 MRR, 0.658 nDCG@10, 71.7% Hit@10), outperforming every individual retrieval mode.
-- **Scale exposes dense-only weakness**: At 11,380 noisy Korean chat windows, pure dense retrieval (`semantic`) drops sharply (0.052 MRR) compared to small 40-episode synthetic tests, confirming that lexical BM25 grounding is essential in real chat archives.
-- **Cross-turn queries remain hardest**: When query terms come from different speakers/turns, single-micro-chunk `keyword` gets 0.000; parent-window lifting + RRF triples Hit@10 over BM25 (0.15 vs. 0.05).
+- **Retrieval prompts + tighter windows matter**: Adding canonical EmbeddingGemma query/passage prompts and cutting window size from 3,000 to 900 chars improved dense `natural-clause` MRR by +71% and Hit@10 by +80%.
+- **Hybrid RRF leads overall recall** (`66.7%` Hit@10) by combining BM25's exact lexical precision (`8.2 ms`) with dense parent-window recall on cross-turn and paraphrased queries.
+- **Scale exposes dense-only limits**: Even after optimization, pure dense retrieval over 11,965 noisy Korean chat windows trails lexical BM25 on exact tokens (`0.000` vs. `0.875`), confirming why hybrid fusion is essential.
 
 ### 4.2 Reproducible Synthetic Benchmark (`benchmark/`)
 

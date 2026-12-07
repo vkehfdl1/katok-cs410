@@ -5,7 +5,7 @@ use crate::{
 use sha2::{Digest, Sha256};
 
 pub const DEFAULT_PARENT_WINDOW_SECONDS: i64 = 300;
-pub const DEFAULT_PARENT_WINDOW_MAX_CHARS: usize = 3_000;
+pub const DEFAULT_PARENT_WINDOW_MAX_CHARS: usize = 900;
 
 pub(super) fn build_parent_windows(chunks: &[ChunkDraft]) -> Result<Vec<ParentChunkDraft>> {
     let mut parents = Vec::new();
