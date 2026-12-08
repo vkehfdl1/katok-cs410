@@ -676,91 +676,91 @@
   <section class="slide">
     <div class="body">
       <div class="step">05 · Evaluation (Real personal archive · aggregate only)</div>
-      <h2 id="eval-title">Real archive benchmark: 64,918 messages, 11,965 windows</h2>
+      <h2 id="eval-title">Real archive benchmark: 64,925 messages, 11,969 windows</h2>
       <div class="stats">
         <div class="stat">
-          <div class="stat-l">Real archive scale</div>
-          <div class="stat-n">11,965</div>
-          <div class="stat-s">900-char windows · 325 chats</div>
+          <div class="stat-l">Hybrid nDCG@10 (60q)</div>
+          <div class="stat-n accent">0.627</div>
+          <div class="stat-s">~2× every single mode (0.32–0.33)</div>
         </div>
         <div class="stat">
           <div class="stat-l">Hybrid Hit@10</div>
-          <div class="stat-n accent">66.7%</div>
-          <div class="stat-s">MRR 0.611 · #1 recall overall</div>
+          <div class="stat-n pos">76.7%</div>
+          <div class="stat-s">vs Semantic 48.3% · BM25 31.7%</div>
         </div>
         <div class="stat">
-          <div class="stat-l">Dense natural-clause gain</div>
-          <div class="stat-n pos">+71%</div>
-          <div class="stat-s">MRR 0.129 → 0.220 (Hit@10 25%→45%)</div>
+          <div class="stat-l">Paraphrase / Mixed Hit@10</div>
+          <div class="stat-n">60% / 75%</div>
+          <div class="stat-s">BM25 &amp; Keyword = 0% on both</div>
         </div>
         <div class="stat">
           <div class="stat-l">Median latency</div>
-          <div class="stat-n">8.2 ms</div>
-          <div class="stat-s">BM25 · 225 ms Hybrid (Metal bf16)</div>
+          <div class="stat-n">8.8 ms</div>
+          <div class="stat-s">BM25 · 232 ms Hybrid (Metal bf16)</div>
         </div>
       </div>
       <div class="eval-grid">
         <div class="chart-card">
-          <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">MRR by query type (20 queries each · 11,965 windows)</div>
-          <svg viewBox="0 0 560 176" width="100%" height="auto" role="img" aria-label="Real archive MRR by query type">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">nDCG@10 by query type (20 queries each · 11,969 windows)</div>
+          <svg viewBox="0 0 560 176" width="100%" height="auto" role="img" aria-label="Real archive nDCG@10 by query type">
             <text x="72" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#71717a">Exact-token (20)</text>
-            <text x="242" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#71717a">Natural-clause (20)</text>
-            <text x="412" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#71717a">Cross-turn (20)</text>
+            <text x="242" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#71717a">Paraphrase (20)</text>
+            <text x="412" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#71717a">Mixed (20)</text>
 
             <g transform="translate(0, 28)">
               <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52525b">keyword</text>
-              <rect x="72" y="4" width="103" height="14" rx="3" fill="#71717a"/>
-              <text x="181" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#18181b">0.95</text>
-              <rect x="242" y="4" width="22" height="14" rx="3" fill="#71717a"/>
-              <text x="270" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#52525b">0.20</text>
+              <rect x="72" y="4" width="106" height="14" rx="3" fill="#71717a"/>
+              <text x="184" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#18181b">0.98</text>
+              <rect x="242" y="4" width="2" height="14" rx="1" fill="#d4d4d8"/>
+              <text x="250" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#71717a">0.00</text>
               <rect x="412" y="4" width="2" height="14" rx="1" fill="#d4d4d8"/>
               <text x="420" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#71717a">0.00</text>
             </g>
 
             <g transform="translate(0, 62)">
               <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52525b">bm25</text>
-              <rect x="72" y="4" width="95" height="14" rx="3" fill="#52525b"/>
-              <text x="173" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#18181b">0.88</text>
-              <rect x="242" y="4" width="105" height="14" rx="3" fill="#52525b"/>
-              <text x="353" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#18181b">0.98</text>
+              <rect x="72" y="4" width="103" height="14" rx="3" fill="#52525b"/>
+              <text x="181" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#18181b">0.95</text>
+              <rect x="242" y="4" width="2" height="14" rx="1" fill="#d4d4d8"/>
+              <text x="250" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#71717a">0.00</text>
               <rect x="412" y="4" width="2" height="14" rx="1" fill="#d4d4d8"/>
               <text x="420" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#71717a">0.00</text>
             </g>
 
             <g transform="translate(0, 96)">
               <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52525b">semantic</text>
-              <rect x="72" y="4" width="2" height="14" rx="1" fill="#d4d4d8"/>
-              <text x="80" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#71717a">0.00</text>
-              <rect x="242" y="4" width="24" height="14" rx="3" fill="#15803d"/>
-              <text x="272" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#15803d">0.22</text>
-              <rect x="412" y="4" width="4" height="14" rx="2" fill="#15803d"/>
-              <text x="422" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#15803d">0.02</text>
+              <rect x="72" y="4" width="4" height="14" rx="2" fill="#15803d"/>
+              <text x="82" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#52525b">0.03</text>
+              <rect x="242" y="4" width="41" height="14" rx="3" fill="#15803d"/>
+              <text x="289" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#15803d">0.38</text>
+              <rect x="412" y="4" width="62" height="14" rx="3" fill="#15803d"/>
+              <text x="480" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#15803d">0.57</text>
             </g>
 
             <g transform="translate(0, 130)">
               <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="#a16207">hybrid</text>
-              <rect x="72" y="4" width="92" height="14" rx="3" fill="#a16207"/>
-              <text x="170" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#a16207">0.85</text>
-              <rect x="242" y="4" width="104" height="14" rx="3" fill="#a16207"/>
-              <text x="352" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#a16207">0.97</text>
-              <rect x="412" y="4" width="4" height="14" rx="2" fill="#a16207"/>
-              <text x="422" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#a16207">0.02</text>
+              <rect x="72" y="4" width="101" height="14" rx="3" fill="#a16207"/>
+              <text x="179" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#a16207">0.93</text>
+              <rect x="242" y="4" width="41" height="14" rx="3" fill="#a16207"/>
+              <text x="289" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#a16207">0.38</text>
+              <rect x="412" y="4" width="62" height="14" rx="3" fill="#a16207"/>
+              <text x="480" y="15" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#a16207">0.57</text>
             </g>
           </svg>
         </div>
         <div>
           <table>
             <thead>
-              <tr><th>Mode</th><th>P@1</th><th>MRR</th><th>Hit@10</th><th>Med ms</th></tr>
+              <tr><th>Mode</th><th>P@1</th><th>MRR</th><th>nDCG@10</th><th>Hit@10</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>keyword</code></td><td>0.367</td><td>0.383</td><td>40.0%</td><td>14.0</td></tr>
-              <tr><td><code>bm25</code></td><td>0.583</td><td>0.617</td><td>65.0%</td><td>8.2</td></tr>
-              <tr><td><code>semantic</code></td><td>0.050</td><td>0.079</td><td>16.7%</td><td>224.9</td></tr>
-              <tr class="hl"><td><code>hybrid</code></td><td>0.583</td><td>0.611</td><td>66.7%</td><td>225.6</td></tr>
+              <tr><td><code>keyword</code></td><td>0.317</td><td>0.325</td><td>0.327</td><td>33.3%</td></tr>
+              <tr><td><code>bm25</code></td><td>0.317</td><td>0.317</td><td>0.317</td><td>31.7%</td></tr>
+              <tr><td><code>semantic</code></td><td>0.217</td><td>0.280</td><td>0.327</td><td>48.3%</td></tr>
+              <tr class="hl"><td><code>hybrid</code></td><td>0.517</td><td>0.584</td><td>0.627</td><td>76.7%</td></tr>
             </tbody>
           </table>
-          <p style="font-size: 13px; color: var(--ink-2); margin-top: 12px;">Fixing EmbeddingGemma retrieval prefixes in <code>inl 0.4.3</code> + tightening parent windows (3,000→900 chars) boosted dense natural-clause MRR +71% (0.129→0.220) and Hit@10 +80% (25%→45%).</p>
+          <p style="font-size: 13px; color: var(--ink-2); margin-top: 12px;">Lexical modes excel on exact tokens (0.95–0.98) but fail on paraphrases/mixed (0.00); local semantic handles both (60% / 75% Hit@10). Hybrid RRF combines both to reach 0.627 nDCG@10.</p>
         </div>
       </div>
     </div>

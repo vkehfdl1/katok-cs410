@@ -162,32 +162,36 @@ When new messages arrive, `rebuild_chunks_for_chats` avoids rebuilding the entir
 
 We evaluated katok on two benchmarks: (1) a **real personal KakaoTalk archive** (64,912 messages, 41,340 micro-chunks, 11,380 parent windows across 325 chats; aggregate metrics only, zero private content published), and (2) a **public synthetic benchmark** (`benchmark/`) so graders can reproduce the full pipeline without a KakaoTalk installation.
 
-### 4.1 Real Personal Archive Benchmark & Retrieval Ablation (64,918 Messages, 11,965 Parent Windows)
+### 4.1 Real Personal Archive Benchmark (64,925 Messages, 11,969 Parent Windows)
 
-To measure realistic retrieval behavior at personal-archive scale—with informal Korean, short turns, repeated daily topics, and noise—we sampled 60 known-item queries (20 `exact-token`, 20 `natural-clause` with the rarest word removed, and 20 `cross-turn` combining terms from different speaker turns within a 5-minute window) across 325 chats.
+To measure realistic retrieval behavior at personal-archive scale—with informal Korean, short turns, repeated daily topics, and noise—we evaluated 60 balanced known-item queries across 325 chats (aggregate metrics only; zero private text published):
+- **20 `exact-token` queries**: rare remembered identifiers/tokens (mean lexical overlap `1.000`).
+- **20 `paraphrase` queries**: natural Korean search questions generated with `qwen/qwen4-max` avoiding exact words from the conversation (verified mean lexical overlap `0.084`).
+- **20 `mixed` queries**: natural Korean search questions combining one anchor entity with paraphrased intent (mean lexical overlap `0.581`).
 
-An initial run on `inl 0.3.4` with 3,000-char parent windows revealed low dense retrieval quality (`0.129` MRR / `25%` Hit@10 on `natural-clause`), traced to two root causes: (1) `inl-server` did not apply EmbeddingGemma's canonical `task: search result | query: ` / `title: none | text: ` prompts when `input_type` was passed, causing severe vector anisotropy (pairwise cosine 0.76–0.86 between unrelated chats), and (2) 3,000-char parent windows diluted single-topic embeddings. After fixing `inl-server` (`inl 0.4.3`, Metal `bf16` SDPA) and tightening `DEFAULT_PARENT_WINDOW_MAX_CHARS` to `900` (11,965 parent windows), dense `natural-clause` MRR jumped **+71%** (`0.129 → 0.220`), Hit@10 jumped **+80%** (`25% → 45%`), and P@1 tripled (`0.050 → 0.150`).
+All 11,969 parent windows (900-char cap) were embedded locally via `inl 0.4.3` (`google/embeddinggemma-2`, Metal `bf16` SDPA with canonical `task: search result | query: ` / `title: none | text: ` retrieval prompts).
 
-#### Overall Performance After Optimization (60 queries, 11,965 real parent windows)
+#### Overall Performance (60 queries, 11,969 real parent windows)
 
-| Mode | P@1 | Hit@5 | Hit@10 | MRR | nDCG@10 | Median (ms) | p95 (ms) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `keyword` | 0.367 | 0.400 | 0.400 | 0.383 | 0.388 | 14.0 | 16.5 |
-| `bm25` | 0.583 | 0.650 | 0.650 | 0.617 | 0.625 | 8.2 | 10.2 |
-| `semantic` | 0.050 | 0.133 | 0.167 | 0.079 | 0.100 | 224.9 | 235.6 |
-| **`hybrid`** | **0.583** | **0.667** | **0.667** | 0.611 | 0.625 | 225.6 | 236.8 |
+| Mode | P@1 | Hit@5 | Hit@10 | MRR | nDCG@5 | nDCG@10 | Median (ms) | p95 (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `keyword` | 0.317 | 33.3% | 33.3% | 0.325 | 0.327 | 0.327 | 15.4 | 17.8 |
+| `bm25` | 0.317 | 31.7% | 31.7% | 0.317 | 0.317 | 0.317 | 8.8 | 10.8 |
+| `semantic` | 0.217 | 36.7% | 48.3% | 0.280 | 0.290 | 0.327 | 230.4 | 245.0 |
+| **`hybrid`** | **0.517** | **68.3%** | **76.7%** | **0.584** | **0.601** | **0.627** | 232.0 | 243.3 |
 
-#### Dense Retrieval Ablation (`natural-clause`, 20 queries)
+#### Breakdown by Query Category (nDCG@10 / Hit@10)
 
-| Configuration | P@1 | Hit@5 | Hit@10 | MRR | nDCG@10 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Baseline (`inl 0.3.4`, no retrieval prefix, 3,000-char windows) | 0.050 | 0.250 | 0.250 | 0.129 | 0.160 |
-| **Optimized (`inl 0.4.3` official prefixes, 900-char windows)** | **0.150** | **0.350** | **0.450** | **0.220** | **0.274** |
+| Category (20 queries each) | `keyword` | `bm25` | `semantic` | **`hybrid`** |
+| --- | ---: | ---: | ---: | ---: |
+| `exact-token` | **0.982 / 100%** | 0.950 / 95% | 0.032 / 10% | 0.932 / 95% |
+| `paraphrase` (8.4% overlap) | 0.000 / 0% | 0.000 / 0% | **0.377 / 60%** | **0.377 / 60%** |
+| `mixed` (entity + intent) | 0.000 / 0% | 0.000 / 0% | **0.573 / 75%** | **0.573 / 75%** |
 
 Key takeaways from the real archive:
-- **Retrieval prompts + tighter windows matter**: Adding canonical EmbeddingGemma query/passage prompts and cutting window size from 3,000 to 900 chars improved dense `natural-clause` MRR by +71% and Hit@10 by +80%.
-- **Hybrid RRF leads overall recall** (`66.7%` Hit@10) by combining BM25's exact lexical precision (`8.2 ms`) with dense parent-window recall on cross-turn and paraphrased queries.
-- **Scale exposes dense-only limits**: Even after optimization, pure dense retrieval over 11,965 noisy Korean chat windows trails lexical BM25 on exact tokens (`0.000` vs. `0.875`), confirming why hybrid fusion is essential.
+- **Hybrid RRF nearly doubles every single mode**: Across 60 balanced queries over 11,969 real windows, `hybrid` reaches **0.627 nDCG@10** and **76.7% Hit@10**, compared to `0.317` (`bm25`), `0.327` (`keyword`), and `0.327` (`semantic`).
+- **Clear lexical vs. semantic complementarity**: Lexical modes achieve 0.95–0.98 nDCG@10 on exact tokens in ~9–15 ms but collapse to 0.000 on paraphrases and multi-word mixed queries. Local semantic search recovers 60% Hit@10 on low-overlap paraphrases and 75% Hit@10 on mixed queries, while parent-window RRF preserves both strengths.
+- **Retrieval prompts + 900-char windows**: Fixing missing EmbeddingGemma `input_type` prompts in `inl 0.4.3` and tightening `DEFAULT_PARENT_WINDOW_MAX_CHARS` from `3,000` to `900` increased dense positive-negative cosine margin by +32% (`0.1017 → 0.1341`) and boosted dense `natural-clause` MRR by +71% (`0.129 → 0.220`).
 
 ### 4.2 Reproducible Synthetic Benchmark (`benchmark/`)
 
